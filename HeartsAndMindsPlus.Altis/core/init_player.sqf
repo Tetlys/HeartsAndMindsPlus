@@ -43,7 +43,7 @@ tet_requiredmods = [
     ["159d9ecca032db4ab5861ff6f9ddb6575097ddfa", "@AI avoids prone"],
     ["ff6e6b2693092b1318010caca04d09e3bf3e9bfa", "@CH View Distance"],
     ["435814883f25ef55474bfe15ac9ebe0dc0cd1780", "cTab - Blue Force Tracking"],
-    ["6a00a0ebb5914b10dbb11ae5292e72c13a0d18a2", "DUI - Squad Radar 1.13.1"],
+    ["3fad97847be8155fb40d47dc0b17272d7222cea2", "DUI - Squad Radar 1.13.2"],
     ["a8b887cc1478eefd7f46f1bb070e0ac8c5ff2a19", "@HeartsAndMindsPlusCompat"],
     ["b87f16fa85a76c4522fe0fe67521f1ab4a7a7fb0", "VET_Unflipping - 1.3.2"],
     ["c9534405bd69ef0a15ab21a36a4ae74df2b5a0bc", "@Immerse"],
@@ -147,7 +147,7 @@ if (count _missingMods > 0 || count _disallowedMods > 0) then {
         _message = _message + "<br/><br/><t color='#ff0000'>DISALLOWED MODS:</t><br/>" + (_disallowedNames joinString "<br/>");
     };
 
-    [_message, "MOD CHECK FAILED"] spawn BIS_fnc_guiMessage;
+    [_message, "MOD CHECK FAILED"] call BIS_fnc_guiMessage;
 
     private _issueMods = _disallowedMods + _missingMods;
 
