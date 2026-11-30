@@ -65,7 +65,7 @@ for "_i" from 0 to ((count BTC_Player_array) -1) do {
     private _NAMEPADDED = [(format ["%1", (_NAME select [0,20])]), 20] call _padString;
 
     if (!(isnil "_UID") && !(isNil "_NAME")) then {
-    private _displayout = [_NAMEPADDED," |","Build: ",_BUILDPERM," |","Salvage: ",_SALVAGEPERM," |","Command: ",_COMMANDPERM," |","Flight: ",_FLIGHTPERM," |","Armour: ",_ARMOURPERM] joinString "";
+    private _displayout = [_NAMEPADDED," |","Build: ",_BUILDPERM," |","Salvage: ",_SALVAGEPERM," |","CAS: ",_COMMANDPERM," |","Flight: ",_FLIGHTPERM," |","Armour: ",_ARMOURPERM] joinString "";
     private _index = lbAdd [88, _displayout];
     lbSetData [88, _index, _UID];
     //if (_i isEqualTo 0) then {lbSetCurSel [88, _index];};
