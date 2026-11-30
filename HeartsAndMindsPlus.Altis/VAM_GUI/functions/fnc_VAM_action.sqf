@@ -33,8 +33,6 @@ VAM_action = compileFinal "
 
 [] spawn VAM_action;
 
-// && (player getvariable ['side_mission',false])
-
 player addEventHandler ["Respawn", {[] spawn VAM_action;}];
 
 while {true} do {
