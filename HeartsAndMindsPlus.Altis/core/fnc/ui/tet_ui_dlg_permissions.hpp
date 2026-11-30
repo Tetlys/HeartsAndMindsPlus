@@ -239,7 +239,7 @@ class tet_ui_dlg_permissions
 			w = safeZoneW * 0.0725;
 			h = safeZoneH * 0.03;
 			style = 2;
-			text = "Allow Command";
+			text = "Allow CAS";
 			borderSize = 0;
 			colorBackground[] = {0.1412,0.1373,0.1373,1};
 			colorBackgroundActive[] = {1,0.8745,0.0941,1};
@@ -271,7 +271,7 @@ class tet_ui_dlg_permissions
 			w = safeZoneW * 0.0725;
 			h = safeZoneH * 0.03;
 			style = 2;
-			text = "Deny Command";
+			text = "Deny CAS";
 			borderSize = 0;
 			colorBackground[] = {0.1412,0.1373,0.1373,1};
 			colorBackgroundActive[] = {1,0.8745,0.0941,1};
