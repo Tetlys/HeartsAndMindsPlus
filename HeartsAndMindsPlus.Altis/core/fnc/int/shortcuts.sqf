@@ -68,3 +68,24 @@ private _menuString = "Hearts and Minds " + localize "STR_BTC_HAM_ACTION_ORDERS_
         };
     },
 {}] call CBA_fnc_addKeybind;
+
+//Break Lock
+[
+    _menuString,
+    "btc_HaM_Action_breakDoor",
+    ["Actions: Break Door Lock", "Breaks the lock of a door, if possible"],
+    {
+        if (
+            (((player call ace_common_fnc_uniqueItems) arrayIntersect ace_logistics_wirecutter_possibleWirecutters) isNotEqualTo []) ||
+            {getNumber ((configOf (backpackContainer player)) >> "ace_logistics_wirecutter_hasWirecutter") == 1} ||
+            {getNumber (configFile >> "CfgWeapons" >> (vest player) >> "ace_logistics_wirecutter_hasWirecutter") == 1}
+        ) then {
+            [btc_door_fnc_break] call CBA_fnc_execNextFrame;
+
+            if (BTC_PLAY_FBSOUND) then {
+                playSound BTC_FBSOUND;
+            };
+        };
+    },
+    {}
+] call CBA_fnc_addKeybind;
