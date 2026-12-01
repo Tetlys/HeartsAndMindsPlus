@@ -151,4 +151,4 @@ Repeat this for both parameters, keeping the entries in the same order as their 
 
 ## 6. Customise Faction
 
-Note: If you want to customise your selected faction to add or remove some units see -> /core/def/mission.sqf#L772-L779.
+Note: If you want to customise your selected faction to add or remove some units see -> /core/def/mission.sqf#L781-L790.
