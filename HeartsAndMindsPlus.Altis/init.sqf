@@ -35,7 +35,7 @@ true
 
     // Temporarily prevent damage after placement
     _objectPlaced allowDamage false;
-    _objectPlaced setDamage 0
+    _objectPlaced setDamage 0;
 
     [_objectPlaced] spawn {
         params ["_object"];
