@@ -1274,8 +1274,8 @@
                     height='13' color='#ff0000'/&gt;): hideout
                     intel&lt;br/&gt;&lt;br/&gt;&lt;br/&gt; When you destroy an hideout or an ammo
                     cache, all the markers related to it will be deleted.&lt;br/&gt;&lt;br/&gt;
-                    &lt;img image='\a3\data_f_argo\Logos\arma3_argo_artwork.jpg' width=362'
-                    height='512 /&gt;</Original>
+                    &lt;img image='\a3\data_f_argo\Logos\arma3_argo_artwork.jpg' width='362'
+                    height='512' /&gt;</Original>
                 <Spanish>&lt;img image='\A3\ui_f\data\igui\cfg\simpleTasks\types\map_ca.paa'
                     width='20' height='20'/&gt; La Inteligencia se puede recuperar de las siguientes
                     maneras:&lt;br/&gt;&lt;br/&gt; - &lt;img
