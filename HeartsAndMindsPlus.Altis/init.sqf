@@ -29,29 +29,48 @@ true
 
 
 ["acex_fortify_objectPlaced", {
-  params ["_player", "_side", "_objectPlaced"];
-    _type = typeOf _objectPlaced;
-    if (_objectPlaced isKindof "AllVehicles")then{
-      _objectPlaced call btc_veh_fnc_add;
-      [_type] call btc_veh_fnc_init;
-      [_objectPlaced] call btc_log_fnc_init_v;
+    params ["_player", "_side", "_objectPlaced"];
+
+    private _type = typeOf _objectPlaced;
+
+    // Temporarily prevent damage after placement
+    _objectPlaced allowDamage false;
+    _objectPlaced setDamage 0
+
+    [_objectPlaced] spawn {
+        params ["_object"];
+
+        sleep 1;
+
+        if (!isNull _object) then {
+            _object allowDamage true;
+            
+        };
     };
-    if !(_objectPlaced isKindof "AllVehicles")then{
-      [_objectPlaced] call btc_log_fnc_init;
-    }; 
+
+    if (_objectPlaced isKindOf "AllVehicles") then {
+        _objectPlaced call btc_veh_fnc_add;
+        [_type] call btc_veh_fnc_init;
+        [_objectPlaced] call btc_log_fnc_init_v;
+    } else {
+        [_objectPlaced] call btc_log_fnc_init;
+    };
+
     if (unitIsUAV _objectPlaced) then {
-      createVehicleCrew _objectPlaced;
+        createVehicleCrew _objectPlaced;
     };
+
     btc_global_economy = [west] call acex_fortify_fnc_getBudget;
+
 }] call CBA_fnc_addEventHandler;
 
 ["acex_fortify_objectDeleted", {
   params ["_player", "_side", "_objectDeleted"];
    [] spawn { sleep 5; btc_global_economy = [west] call acex_fortify_fnc_getBudget;};
-  if (_objectPlaced isKindof "AllVehicles")then{
+  if (_objectDeleted isKindof "AllVehicles")then{
     btc_vehicles = btc_vehicles - [_objectDeleted];
   };
-  if !(_objectPlaced isKindof "AllVehicles")then{
+  if !(_objectDeleted isKindof "AllVehicles")then{
     btc_log_obj_created = btc_log_obj_created - [_objectDeleted];
   }; 
 }] call CBA_fnc_addEventHandler;
