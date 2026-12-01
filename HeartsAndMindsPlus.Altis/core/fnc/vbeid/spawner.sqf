@@ -36,7 +36,8 @@ private _getEligiblePlayers = {
         isPlayer _x &&
         {alive _x} &&
         {side group _x isEqualTo btc_player_side} &&
-        {!captive _x}
+        {!captive _x} &&
+        {!((getPosATL _x) inArea [getMarkerPos "btc_base", 500, 500, 0, false])}
     }
 };
 // Get towns based on their current occupation status
