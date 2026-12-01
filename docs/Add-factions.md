@@ -148,3 +148,7 @@ Repeat this for both parameters, keeping the entries in the same order as their 
 4. Start the mission and verify that civilian personnel and vehicles spawn as expected.
 
 **Important:** Civilian personnel and civilian vehicles are configured independently. Adding a faction to one does not automatically make it available in the other.
+
+## 6. Customise Faction
+
+Note: if you don’t want some class name take a look here /core/def/mission.sqf#L772-L779.

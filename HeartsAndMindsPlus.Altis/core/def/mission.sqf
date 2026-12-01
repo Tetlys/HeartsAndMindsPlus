@@ -769,7 +769,15 @@ _allclasse = [[_p_en], _p_en_AA, _p_en_tank] call btc_mil_fnc_class; //Create cl
 //Save class name to global variable
 
 
-//To setup custom factions replace '_allclasse select x;' with '["classname","classname"];' for each row.
+/*
+To setup custom factions replace '_allclasse select x;' with '["classname","classname"];' for each row.
+Sometimes you need to remove units: - ["Blabla","moreBlabla"];
+Sometimes you need to add units: + ["Blabla","moreBlabla"];
+    btc_type_units = btc_type_units - ["Blabla","moreBlabla"];
+    btc_type_divers = btc_type_divers + ["Blabla","moreBlabla"];
+    btc_type_crewmen = "Blabla";
+*/
+
 btc_enemy_side = _allclasse select 0;
 btc_type_units = _allclasse select 1;
 btc_type_divers = _allclasse select 2;
@@ -782,6 +790,8 @@ btc_type_gl = _allclasse select 8;
 
 //TempFix
 btc_type_gl = btc_type_mg;
+
+
 
 //Chem
 btc_chem_range = 5;
