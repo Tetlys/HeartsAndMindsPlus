@@ -19,7 +19,7 @@ The faction mod must be loaded on the server and every player's client. Adding a
 
 The command returns four arrays containing faction information:
 
-- **First array:** Author or publisher names.
+- **First array:** Author or publisher names. (NOT USED)
 - **Second array:** Display labels for the mission parameter.
 - **Third array:** Faction class names.
 - **Fourth array:** Numeric parameter values.
@@ -38,17 +38,13 @@ Find the enemy faction list near the end of the file, under the enemy faction co
 private _allfaction = ["IND_F","OPF_F","BLU_CTRG_F", ...]; //All factions
 ```
 
-This is the list of faction class names available to the mission.
+Use the **Third array** faction class names to replace _allfaction
 
-Add your new faction's class name to this array. For example, if your faction class is `MY_CUSTOM_FACTION`:
+Make sure that your new faction is included in the list, if your faction class is `MY_CUSTOM_FACTION`:
 
 ```sqf
 private _allfaction = ["IND_F","OPF_F","BLU_CTRG_F", ...,"MY_CUSTOM_FACTION"]; //All factions
 ```
-
-Do not remove the existing entries. The order of this list must match the entries in the mission parameter.
-
-The mission uses this array to select the faction chosen in the lobby and passes it to `btc_mil_fnc_class`, which builds the unit and vehicle class lists used by the gamemode.
 
 ## 3. Add the faction to the mission parameter
 
@@ -64,10 +60,10 @@ class btc_p_en { // Enemy type
 
 This section contains two arrays:
 
-- `values[]` — numeric values used to identify each faction option.
-- `texts[]` — the labels displayed to players in the mission lobby.
+- **Fourth array** `values[]`  — numeric values used to identify each faction option.
+- **Second array** `texts[]` — the labels displayed to players in the mission lobby.
 
-Add your new faction's numeric value to `values[]` and its matching display label to `texts[]`.
+Replace `values[]` with the values from the fourth array, these are the numbers - and the second array, these are the labeles in `texts[]`.
 
 For example, if the next available value is `211`:
 
@@ -83,7 +79,7 @@ texts[]={
 };
 ```
 
-The example is abbreviated. Keep all existing entries and add your new entry at the end of both arrays.
+The example is abbreviated. Be sure to copy only what is inside each array
 
 The numeric value, display label and faction class name must refer to the same faction and occupy the same position in their respective lists.
 
@@ -140,7 +136,7 @@ Find the corresponding parameter definitions:
 - `btc_p_civ`
 - `btc_p_civ_veh`
 
-Add the faction's display label to the appropriate `texts[]` array and its matching numeric value to `values[]`.
+Add the faction's arrays to the appropriate `texts[]` array and its matching numeric value to `values[]`.
 
 Repeat this for both parameters, keeping the entries in the same order as their corresponding faction lists in `mission.sqf`.
 
