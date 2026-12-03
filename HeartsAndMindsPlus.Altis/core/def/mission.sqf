@@ -584,6 +584,8 @@ _FortsArray = [ // Fortifications
     ["Land_TyreBarrier_01_line_x6_F",10],
     ["PortableHelipadLight_01_white_F", 10],
     ["PortableHelipadLight_01_blue_F",10],
+    ["Land_LampHalogen_F",35],
+    ["Land_PortableLight_single_F",15],
     ["Land_BagBunker_Small_F",15],
     ["Land_Plank_01_4m_F",25],
     ["Land_Plank_01_8m_F",50]
