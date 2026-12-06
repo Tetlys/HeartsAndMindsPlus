@@ -72,11 +72,11 @@ if (
     if (_y getVariable ["marker", ""] != "") then { 
         deleteMarker (_y getVariable ["marker", ""]); 
     }; 
-
+    
     private _type = _y getVariable ["type", ""];
-    private _city = _y getvariable ["city_realPos", getpos _y];
-    private _marker = createMarker [format ["city_%1", position _city], position _city]; 
-    private _name = _y getVariable ["name",""]; //  _marker setMarkerText _name;
+    private _city = _y getVariable ["city_realPos", getPos _y];
+    private _marker = createMarker [format ["city_%1", _city], _city];
+    private _name = _y getVariable ["name", ""];
 
     (switch _type do {
         case "Hill" : {_marker setMarkerType "o_unknown";};
