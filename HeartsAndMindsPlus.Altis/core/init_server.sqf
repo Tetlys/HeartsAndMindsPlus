@@ -74,8 +74,8 @@ if (
     }; 
 
     private _type = _y getVariable ["type", ""];
-    private _cachingRadius = _y getVariable ["cachingRadius", 500]; 
-    private _marker = createMarker [format ["city_%1", position _y], position _y]; 
+    private _city = _y getvariable ["city_realPos", getpos _y]
+    private _marker = createMarker [format ["city_%1", position _city], position _city]; 
     private _name = _y getVariable ["name",""]; //  _marker setMarkerText _name;
 
     (switch _type do {
