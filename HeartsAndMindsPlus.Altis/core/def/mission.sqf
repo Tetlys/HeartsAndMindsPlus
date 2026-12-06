@@ -877,10 +877,21 @@ btc_rep_malus_breakDoor = - 0; // WAI
 btc_rep_malus_wheelChange = 0; // DISABLED
 btc_rep_malus_mil_killed = - 40; // WAI
 
+<<<<<<< Updated upstream
 btc_rep_level_veryLow = -250;
 btc_rep_level_low = 0;
 btc_rep_level_normal = 150;
 btc_rep_level_high = 500;
+=======
+btc_rep_level_veryLow = 0;
+<<<<<<< Updated upstream
+btc_rep_level_low = 200;
+=======
+btc_rep_level_low = 250;
+>>>>>>> Stashed changes
+btc_rep_level_normal = 500;
+btc_rep_level_high = 750;
+>>>>>>> Stashed changes
 
 //Headless
 btc_units_owners = [];
