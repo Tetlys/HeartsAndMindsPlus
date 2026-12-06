@@ -733,9 +733,9 @@ btc_construction_array =
     /*"_cGround_vehicles","_cAir_vehicles",*/"_cTier0", "_cTier1", "_cTier2", "_cTier3", "_cTier4", "_cTier5","_cFortifications", "_cStatics", "_cAmmobox",
     "_cContainers", "_cSupplies", "_cFOB", "_cVehicle_logistic"
 ];
-btc_log_def_loadable = _cContainers + _cFortifications + _cStatics + _cAmmobox + _cSupplies + _cFOB + _cVehicle_logistic + flatten btc_supplies_mat + btc_type_hazmat;
-btc_log_def_can_load = _cContainers + _cTier0 + _cTier1 + _cTier2 + _cTier3 + _cTier4 + _cTier5 + _cSupplies;// + _cVehicle_logistic;
-btc_log_def_placeable = (_cFortifications + _cContainers + _cSupplies + _cFOB + _cVehicle_logistic + flatten btc_supplies_mat + btc_type_hazmat) select {
+btc_log_def_loadable = (_cContainers + _cFortifications + _cStatics + _cAmmobox + _cSupplies + _cFOB + _cVehicle_logistic + flatten btc_supplies_mat + btc_type_hazmat) - [Arsenal_typename];
+btc_log_def_can_load = (_cContainers + _cTier0 + _cTier1 + _cTier2 + _cTier3 + _cTier4 + _cTier5 + _cSupplies) - [Arsenal_typename];// + _cVehicle_logistic;
+btc_log_def_placeable = ((_cFortifications + _cContainers + _cSupplies + _cFOB + _cVehicle_logistic + flatten btc_supplies_mat + btc_type_hazmat) - [Arsenal_typename]) select {
     getNumber(_cfgVehicles >> _x >> "ace_dragging_canCarry") isEqualTo 0
 };
 btc_tow_vehicleTowing = objNull;
