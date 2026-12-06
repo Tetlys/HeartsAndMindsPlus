@@ -19,6 +19,9 @@ Arsenal_typename = "C_supplyCrate_F"; // CONFIG - ARSENAL TYPE
 
     [_box,999] call ace_cargo_fnc_setSize;
     [_box,0]call ace_cargo_fnc_setSpace;
+    [_box, false] call ace_dragging_fnc_setDraggable;
+    [_box, false] call ace_dragging_fnc_setCarryable;
+
     ARSENAL_CRATES pushback _box;
     [roleArsenal, [_box, _player], 5] call CBA_fnc_waitAndExecute;
 },
