@@ -73,10 +73,49 @@ switch (_operation) do {
 		};
 
 		if !(_useRadioTriggers) then {
-			player addaction ["Interact with CAS","[player,'Menu'] call APW_fnc_actionHandler",[],1,false,true,"","(_this == _target) && (missionNamespace getVariable ['APW_airAssetContactable',false]) && {APW_necItem in (assignedItems _this)}"];
-			player addEventHandler ["Respawn",{
-		        player addaction ["Interact with CAS","[player,'Menu'] call APW_fnc_actionHandler",[],1,false,true,"","(_this == _target) && (missionNamespace getVariable ['APW_airAssetContactable',false]) && {APW_necItem in (assignedItems _this)}"];
-		    }];
+			private _action = [
+				"APW_InteractCAS",
+				"Interact with CAS",
+				"",
+				{
+					[player, "Menu"] call APW_fnc_actionHandler;
+				},
+				{
+					(missionNamespace getVariable ["APW_airAssetContactable", false]) &&
+					{APW_necItem in (assignedItems _player)}
+				}
+			] call ace_interact_menu_fnc_createAction;
+
+			[
+				player,
+				1,
+				["ACE_SelfActions"],
+				_action
+			] call ace_interact_menu_fnc_addActionToObject;
+
+			player addEventHandler ["Respawn", {
+				params ["_unit"];
+
+				private _action = [
+					"APW_InteractCAS",
+					"Interact with CAS",
+					"",
+					{
+						[player, "Menu"] call APW_fnc_actionHandler;
+					},
+					{
+						(missionNamespace getVariable ["APW_airAssetContactable", false]) &&
+						{APW_necItem in (assignedItems _player)}
+					}
+				] call ace_interact_menu_fnc_createAction;
+
+				[
+					_unit,
+					1,
+					["ACE_SelfActions"],
+					_action
+				] call ace_interact_menu_fnc_addActionToObject;
+			}];
 		};
 
 		if (player getVariable ["APW_initRadioTrig",false]) then {[player,"createRadTrig"] call APW_fnc_APWMain};
