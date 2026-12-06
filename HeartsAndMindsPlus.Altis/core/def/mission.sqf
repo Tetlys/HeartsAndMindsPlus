@@ -851,15 +851,15 @@ btc_spect_range = 1000;
 btc_spect_updateOn = -1;
 
 //Rep
-btc_rep_bonus_cache = 30; // WAI
+btc_rep_bonus_cache = 50; // WAI
 btc_rep_bonus_civ_hh = 0; // DISABLED
 btc_rep_bonus_disarm = 20; // WAI
-btc_rep_bonus_hideout = 50; // WAI
+btc_rep_bonus_hideout = 100; // WAI
 btc_rep_bonus_mil_killed = 0; // WAI
 btc_rep_bonus_IEDCleanUp = 10; // WAI
 btc_rep_bonus_removeTag = 5; // WAI
 btc_rep_bonus_removeTagLetter = 2; // WAI
-btc_rep_bonus_foodGive = 5; // WAI
+btc_rep_bonus_foodGive = 20; // WAI
 btc_rep_bonus_vehicle = 0; // WAI
 btc_rep_bonus_grave = 5; // WAI
 
@@ -877,10 +877,10 @@ btc_rep_malus_breakDoor = - 0; // WAI
 btc_rep_malus_wheelChange = 0; // DISABLED
 btc_rep_malus_mil_killed = - 40; // WAI
 
-btc_rep_level_veryLow = 0;
-btc_rep_level_low = 200;
-btc_rep_level_normal = 500;
-btc_rep_level_high = 750;
+btc_rep_level_veryLow = -250;
+btc_rep_level_low = 0;
+btc_rep_level_normal = 150;
+btc_rep_level_high = 500;
 
 //Headless
 btc_units_owners = [];
