@@ -832,7 +832,7 @@ btc_type_mg = _allclasse select 7;
 btc_type_gl = _allclasse select 8;
 
 //Custom Units
-btc_type_gl = btc_type_mg;
+// btc_type_gl = btc_type_mg;
 
 /*
 Sometimes you need to remove units: - ["Blabla","moreBlabla"];
