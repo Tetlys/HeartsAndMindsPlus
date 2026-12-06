@@ -50,6 +50,7 @@ if (btc_vehicles pushBackUnique _veh isEqualTo -1) exitWith {
 publicVariable "btc_vehicles";
 
 _veh setVariable ["btc_dont_delete", true];
+_veh setVariable ["APW_sensetiveTarget",true,true];
 
 _veh addMPEventHandler ["MPKilled", {
     if (isServer) then {

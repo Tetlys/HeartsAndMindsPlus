@@ -56,6 +56,7 @@ private _vector = [vectorDir _vehicle, vectorUp _vehicle];
 
 _vehicle setVariable ["data_respawn", [_type, _pos, _dir, _time, _vector]];
 _vehicle setVariable ["btc_dont_delete", true];
+_vehicle setVariable ["APW_sensetiveTarget",true,true];
 
 if ((isNumber (configOf _vehicle >> "ace_fastroping_enabled")) && (typeOf _vehicle isNotEqualTo "RHS_UH1Y_d")) then {_vehicle call ace_fastroping_fnc_equipFRIES};
 _vehicle addMPEventHandler ["MPKilled", {
