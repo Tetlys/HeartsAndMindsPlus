@@ -451,6 +451,7 @@ roleArsenal = {
 		"ACE_Altimeter",
 		"B_Respawn_TentDome_F",
 		"B_UAV_01_backpack_F",
+		"B_UAV_06_backpack_F",
 		"B_UavTerminal",
 		"ACE_Banana",
 		"optic_SOS",

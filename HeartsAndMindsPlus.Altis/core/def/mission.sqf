@@ -528,7 +528,7 @@ _Tier3Array = [
     ["RHS_UH60M", 7000],
     ["RHS_UH60M_MEV2", 8000],
     ["RHS_C130J", 8000],
-    ["UK3CB_B_AC47_HIDF", 8500],
+    ["B_UAV_02_dynamicLoadout_F", 8500],
     ["UK3CB_LDF_B_L39_PYLON", 12000]
 ];
 
@@ -540,7 +540,6 @@ _Tier4Array = [
     ["B_UGV_01_rcws_F", 12000],
     ["RHS_M2A3_wd", 13000],
     ["rhsusf_m109_usarmy", 15000],
-    ["B_UAV_05_F", 15000],
     ["UK3CB_CW_US_B_LATE_AH1Z", 18000]
 ];
 
@@ -606,6 +605,7 @@ _AmmoBoxesArray =  [ // Ammo Boxes / Storage Boxes
     ["ACE_medicalSupplyCrate",20],
     ["ACE_medicalSupplyCrate_advanced",25],
     ["ACE_Box_Chemlights",25],
+    ["121_75th_supply_1",40],
     ["Land_WoodenBox_F",25]
 ];
 
@@ -626,6 +626,10 @@ _SupplysArray = [ // Side Supplies
 
 
 _FobStuffArray = [ // FOB Crate + FOB Objects
+    ["Land_CampingChair_V2_F",50],
+    ["Land_Sun_chair_green_F",50],
+    ["Land_CampingTable_F",50],
+    ["Campfire_burning_F",50],
     ["TFAR_Land_Communication_F",100],
     ["Land_Cargo_Patrol_V1_F", 100],
     ["Land_Medevac_house_V1_F",250],
