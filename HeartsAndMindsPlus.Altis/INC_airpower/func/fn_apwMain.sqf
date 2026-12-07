@@ -73,6 +73,11 @@ switch (_operation) do {
 		};
 
 		if !(_useRadioTriggers) then {
+
+			// Remove existing registration to prevent duplicates
+				[_unit, 1, ["ACE_SelfActions", "APW_InteractCAS"]]
+				call ace_interact_menu_fnc_removeActionFromObject;
+				
 			private _action = [
 				"APW_InteractCAS",
 				"Interact with CAS",
@@ -95,6 +100,10 @@ switch (_operation) do {
 
 			player addEventHandler ["Respawn", {
 				params ["_unit"];
+
+				// Remove existing registration to prevent duplicates
+				[_unit, 1, ["ACE_SelfActions", "APW_InteractCAS"]]
+				call ace_interact_menu_fnc_removeActionFromObject;
 
 				private _action = [
 					"APW_InteractCAS",
@@ -120,6 +129,11 @@ switch (_operation) do {
 
 		if (player getVariable ["APW_initRadioTrig",false]) then {[player,"createRadTrig"] call APW_fnc_APWMain};
 		if (player getVariable ["APW_initAddaction", false]) then {
+			
+			// Remove existing registration to prevent duplicates
+				[_unit, 1, ["ACE_SelfActions", "APW_RequestCAS"]]
+				call ace_interact_menu_fnc_removeActionFromObject;
+
 			private _action = [
 				"APW_RequestCAS",
 				"Request CAS",
@@ -142,6 +156,10 @@ switch (_operation) do {
 
 			player addEventHandler ["Respawn", {
 				params ["_unit"];
+
+				// Remove existing registration to prevent duplicates
+				[_unit, 1, ["ACE_SelfActions", "APW_RequestCAS"]]
+				call ace_interact_menu_fnc_removeActionFromObject;
 
 				private _action = [
 					"APW_RequestCAS",
