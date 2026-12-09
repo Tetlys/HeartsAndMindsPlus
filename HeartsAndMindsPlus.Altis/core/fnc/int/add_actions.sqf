@@ -163,7 +163,10 @@ _action = ["Build_Menu", "Build Menu", "\A3\ui_f\data\igui\cfg\simpleTasks\lette
 
 _action = ["Score_Board", "Score Board", "\A3\ui_f\data\igui\cfg\simpleTasks\letters\S_ca.paa", {
     [] call tet_ui_openscores;
-}, {true}] call ace_interact_menu_fnc_createAction;
+}, {
+    !isNull btc_base && 
+    (player distance2D btc_base) <= 500
+}] call ace_interact_menu_fnc_createAction;
 [player, 1, ["ACE_SelfActions"], _action] call ace_interact_menu_fnc_addActionToObject;
 
 // PERMISSIONS ADMIN
