@@ -72,66 +72,72 @@ btc_intro_done = [] spawn btc_respawn_fnc_intro;
     };
 
     // PLAYER HUD
-[] spawn
-	{
-		while {true} do
-		{
+    [] spawn {
 
-            // Add a check for "hud enabled" variable on a player, allow player to set variable with radio scrolls
+        // Wait for the mission display
+        waitUntil {
+            !isNull (uiNamespace getVariable ["RscDisplayMission", displayNull])
+        };
 
-            // Define the UI number 
+        // Get the display and create the HUD control once
+        private _myDisplay = uiNamespace getVariable ["RscDisplayMission", displayNull];
 
-            _myNumber = [west] call acex_fortify_fnc_getBudget;
-            _CurrentPlayers = 0; 
-            {if (isPlayer _x) then {_CurrentPlayers = _CurrentPlayers +1;};}forEach allUnits;
-            
-            // Get the display and create a new control for the HUD item 
-            _myDisplay = uiNamespace getVariable "RscDisplayMission"; 
-            _myHudControl = _myDisplay ctrlCreate ["RscText", 69420]; 
-            _myHudControl ctrlSetFont "PuristaSemiBold";
-            _myHudControl ctrlSetTextColor [1,1,1,1]; 
-            
-            _respawnTickets = [player, nil, true] call BIS_fnc_respawnTickets;
+        if (isNull _myDisplay) exitWith {};
+
+        private _myHudControl = _myDisplay ctrlCreate ["RscText", 69420];
+
+        _myHudControl ctrlSetFont "PuristaSemiBold";
+        _myHudControl ctrlSetTextColor [1,1,1,1];
+        _myHudControl ctrlSetShadow 2;
+
+        // HUD POSITION
+        private _hudX = safeZoneX + 0.36 * safeZoneW;
+        private _hudY = safeZoneY;
+        private _hudW = safeZoneW * 0.5;
+        private _hudH = safeZoneH / 40;
+
+        _myHudControl ctrlSetPosition [_hudX, _hudY, _hudW, _hudH];
+        _myHudControl ctrlCommit 0;
+
+        // HUD UPDATE LOOP
+        while {!isNull _myHudControl} do {
+
+            // Current Fortify Budget
+            private _myNumber = [west] call acex_fortify_fnc_getBudget;
+
+            // Current Online Players
+            private _CurrentPlayers = {
+                isPlayer _x
+            } count allUnits;
+
+            // Current Respawn Tickets
+            private _respawnTickets = [player, nil, true] call BIS_fnc_respawnTickets;
 
             // IF NOT USING TICKETS USE THE FOLLOWING:
 
             // _myHudControl ctrlSetText format ["Online Players : %2 | Current Funds : $%1", _myNumber, _CurrentPlayers];
             // _hudX = safeZoneX + 0.4 * safeZoneW;
-            // _hudY = safeZoneY; 
+            // _hudY = safeZoneY;
             // _hudW = safeZoneW * 0.4;
             // _hudH = safeZoneH / 40;
-            
+
             // END
 
-            // IF USING TICKETS USE THE FOLLOWING: 
+            // IF USING TICKETS USE THE FOLLOWING:
 
-            _myHudControl ctrlSetText format ["Online Players : %2 | Current Funds : $%1 | Player Tickets : %3", _myNumber, _currentplayers, _respawnTickets]; 
-            
-            _hudX = safeZoneX + 0.36 * safeZoneW;
-            _hudY = safeZoneY; 
-            _hudW = safeZoneW * 0.5;
-            _hudH = safeZoneH / 40;
-            
+            _myHudControl ctrlSetText format [
+                "Online Players : %1 | Current Funds : $%2 | Player Tickets : %3",
+                _CurrentPlayers,
+                _myNumber,
+                _respawnTickets
+            ];
+
             // END
-            
-            // Set the position and size of the HUD item 
-            _myHudControl ctrlSetPosition [_hudX, _hudY, _hudW, _hudH]; 
-            //_myHudControl ctrlSetBackgroundColor [0, 0, 0, 0.5];  // black background with 50% transparency 
-            _myHudControl ctrlCommit 0; 
-            _myHudControl ctrlSetShadow 2;
 
-            // Show the HUD item 
-            _myHudControl ctrlShow true;
-
-            //SLEEP  CHANGE TO 15/30/60
+            // SLEEP - CHANGE TO 15/30/60
             sleep 5;
-
-            // Clear the existing HUD item
-            _display = uiNamespace getVariable "RscDisplayMission";
-            ctrlDelete (_display displayctrl 69420);
-            true
-	    };
-};
+        };
+    };
 
 
 }] call CBA_fnc_waitUntilAndExecute;
