@@ -51,6 +51,19 @@ class CfgRemoteExec
    };
 };
 
+class CfgDebriefing
+{
+    class MODCHECK
+    {
+        title = "Mod Check Failed";
+        subtitle = "Mod Check Failed";
+        description = "You have been disconnected because your loaded mods do not match the server requirements. You can find a list of missing/disallowed mods in your RPT file. Please check the server mod list and reconnect.";
+        pictureBackground = "";
+        picture = "b_inf";
+        pictureColor[] = {0.8,0,0,1};
+    };
+};
+
 // CBA XEH
 class Extended_PreInit_EventHandlers {
     #include "core\fnc\eh\xeh_PreInit_EH.hpp"
