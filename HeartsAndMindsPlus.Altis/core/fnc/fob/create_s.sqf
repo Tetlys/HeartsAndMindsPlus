@@ -49,6 +49,8 @@ private _offsetPosition = _pos vectorAdd [(_offsetDistance * sin _direction), (_
 
 private _pad = createVehicle [_pad_type, _offsetPosition, [], 0, "CAN_COLLIDE"];
 
+private _hideTerrainObjects = createVehicle ["ModuleHideTerrainObjects_F", _offsetPosition, [], 0, "CAN_COLLIDE"];
+
 _pad setDir _direction;
 
 btc_log_points = btc_log_points + [[_flag, _pad]];
