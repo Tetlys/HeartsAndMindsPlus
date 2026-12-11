@@ -128,7 +128,7 @@ switch (_operation) do {
 		};
 
 		if (player getVariable ["APW_initRadioTrig",false]) then {[player,"createRadTrig"] call APW_fnc_APWMain};
-		if (player getVariable ["APW_initAddaction", false]) then {
+		if (player getVariable ["APW_initAddaction", false] && {roleDescription player == "Commander@COMPANY"}) then {
 			
 			// Remove existing registration to prevent duplicates
 				[_unit, 1, ["ACE_SelfActions", "APW_RequestCAS"]]
