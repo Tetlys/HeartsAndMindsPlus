@@ -360,6 +360,9 @@ roleArsenal = {
 		"ACE_wirecutter",
 		"ACE_M26_Clacker",
 		//MEDICAL
+		"kat_AFAk",
+		"kat_IFAK",
+		"kat_MFAK",
 		"ACE_PlottingBoard",
 		"kat_IV_16",
 		"kat_aatKit",
