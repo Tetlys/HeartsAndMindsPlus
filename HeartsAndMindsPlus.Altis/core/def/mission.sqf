@@ -97,6 +97,9 @@ btc_p_autoloadout = "btc_p_autoloadout" call BIS_fnc_getParamValue;
 //ECONOMY
 btc_global_economy = 0;
 
+//REPUTATION
+btc_global_reputation_known = "btc_p_rep" call BIS_fnc_getParamValue;
+
 //<< Other options >>
 btc_global_reputation = "btc_p_rep" call BIS_fnc_getParamValue;
 btc_p_rep_notify = "btc_p_rep_notify" call BIS_fnc_getParamValue;
@@ -918,12 +921,31 @@ _class = (_customprices select _i) select 0;
 if (_class in _alltoprice) then {_alltoprice deleteat (_alltoprice find _class);}; 
 }; 
  
-{  
-    _cfgVehicles = configFile >> "CfgVehicles";  
-    _cost = getNumber(_cfgVehicles >> _x >> "armor");
-    _finalcost = ((_cost * 8) max 150) min 3000;
-    _alltopricearray pushback [_x,_finalcost];
-} foreach _alltoprice;
+{
+    _cfgVehicles = configFile >> "CfgVehicles";
+
+    // Retrieve vehicle config values
+    private _armor = getNumber (_cfgVehicles >> _x >> "armor");
+    private _fuel = getNumber (_cfgVehicles >> _x >> "ace_refule_fuelCapacity");
+    private _cargo = getNumber (_cfgVehicles >> _x >> "ace_cargo_space");
+
+    // Normalise each property to 0-1
+    private _A = (((_armor - 10) / 990) max 0) min 1;
+    private _F = (((_fuel - 50) / 950) max 0) min 1;
+    private _C = ((_cargo / 20) max 0) min 1;
+
+    // Weighted combined value
+    private _finalcost = round (
+        200 + (2800 * (
+            (_A * 0.45) +
+            (_F * 0.40) +
+            (_C * 0.15)
+        ))
+    );
+
+    _alltopricearray pushBack [_x, _finalcost];
+
+} forEach _alltoprice;
 
 ALLTOPRICETOTAL = _alltopricearray + _customprices;
 

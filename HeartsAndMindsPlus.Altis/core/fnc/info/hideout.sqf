@@ -34,10 +34,11 @@ if (isNull _ho) then {
 private _pos = [getPos _ho, btc_info_hideout_radius] call CBA_fnc_randPos;
 
 private _marker = createMarker [format ["%1", _pos], _pos];
-_marker setMarkerType "hd_warning";
-_marker setMarkerText format ["%1m", btc_info_hideout_radius];
-_marker setMarkerSize [0.5, 0.5];
+//_marker setMarkerType "hd_warning";
+//_marker setMarkerText format ["%1m", btc_info_hideout_radius];
+_marker setMarkerSize [_radius, _radius];
 _marker setMarkerColor "ColorRed";
+_marker setMarkerAlpha 0.2;
 
 private _array = _ho getVariable ["markers", []];
 

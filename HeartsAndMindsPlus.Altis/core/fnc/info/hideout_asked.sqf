@@ -55,4 +55,4 @@ if (_is_real) then {
 if (btc_debug) then {_text = _text + " - " + str _is_real};
 
 [_name, _text] call btc_fnc_showSubtitle;
-player createDiaryRecord ["btc_diarylog", [str(mapGridPosition player) + " - " + _name, _text]];
+{_x createDiaryRecord ["btc_diarylog", [str(mapGridPosition player) + " - " + _name, _text]];} foreach allPlayers;
