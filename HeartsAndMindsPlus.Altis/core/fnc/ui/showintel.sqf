@@ -46,7 +46,7 @@ Author:
 			"%",
 			_remaining,
 			_multiplier toFixed 2,
-			_rep toFixed 1,
+			_rep,
 			_repColor
 		];
 
