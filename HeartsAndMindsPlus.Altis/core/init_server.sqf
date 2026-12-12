@@ -137,6 +137,7 @@ if isServer then
         publicVariable "btc_global_reputation";
         publicvariable "BTC_PLAYER_array";
         publicvariable "BTC_UID_array";
+        publicvariable "btc_global_reputation_known";
         sleep 10;
 		};
 	};

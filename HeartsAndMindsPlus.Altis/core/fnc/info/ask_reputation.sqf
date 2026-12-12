@@ -53,4 +53,7 @@ private _text = selectRandom [
     localize "STR_BTC_HAM_CON_INFO_ASKREP_ASK3"
 ];
 
+btc_global_reputation_known = btc_global_reputation;
+publicVariable "btc_global_reputation_known";
+
 [name _man, format ["%1 %2. %3", _text, _info_type, _ho_left]] call btc_fnc_showSubtitle;

@@ -335,6 +335,8 @@ tet_ui_loadscores = compileScript ["core\fnc\ui\loadscores.sqf"];
 tet_ui_openperms = compileScript ["core\fnc\ui\openperms.sqf"];
 tet_ui_openscores = compileScript ["core\fnc\ui\openscores.sqf"];
 tet_perms = compileScript ["core\fnc\ui\tetperms.sqf"];
+tet_ui_showintel = compileScript ["core\fnc\ui\showintel.sqf"];
+tet_ui_closeintel = compileScript ["core\fnc\ui\closeintel.sqf"];
 
 /////////////////////CLIENT\\\\\\\\\\\\\\\\\\\\\
 if (!isDedicated) then {

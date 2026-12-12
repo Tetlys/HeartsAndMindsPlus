@@ -156,15 +156,28 @@ _params spawn tet_fortify_opensalvage
 
 _action = ["Build_Menu", "Build Menu", "\A3\ui_f\data\igui\cfg\simpleTasks\letters\B_ca.paa", {
     _params spawn tet_fortify_open
-}, {player getVariable ["allow_build", false]}] call ace_interact_menu_fnc_createAction;
+}, {
+    player getVariable ["allow_build", false] &&
+    count (nearestObjects [player, [btc_fob_flag], 100]) == 1
+}] call ace_interact_menu_fnc_createAction;
 [player, 1, ["ACE_SelfActions"], _action] call ace_interact_menu_fnc_addActionToObject;
 
-// SCOREBOARD     
+// SCOREBOARD
 
 _action = ["Score_Board", "Score Board", "\A3\ui_f\data\igui\cfg\simpleTasks\letters\S_ca.paa", {
     [] call tet_ui_openscores;
 }, {
-    (player distance2D (getMarkerPos "btc_base")) <= 500
+    count (nearestObjects [player, [btc_fob_flag], 100]) == 1
+}] call ace_interact_menu_fnc_createAction;
+
+[player, 1, ["ACE_SelfActions"], _action] call ace_interact_menu_fnc_addActionToObject;
+
+// INTEL REPORT
+
+_action = ["Intel_Report", "Intel Report", "\A3\ui_f\data\map\markers\nato\n_support.paa", {
+    [] call tet_ui_showintel;
+}, {
+    count (nearestObjects [player, [btc_fob_flag], 100]) == 1
 }] call ace_interact_menu_fnc_createAction;
 
 [player, 1, ["ACE_SelfActions"], _action] call ace_interact_menu_fnc_addActionToObject;
@@ -329,8 +342,8 @@ _action = ["trade", "Trade Dog Tags", "\A3\ui_f\data\igui\cfg\simpleTasks\letter
     {
         _player removeItem _x;
     } forEach _tags;
-    [_count * 0.2, _player] remoteExecCall ["btc_rep_fnc_change", 2];
-   (format ["Turned in %1 dog tags (+%2 reputation)", _count, _count * 0.2]) call CBA_fnc_notify;
+    [_count * 0.5, _player] remoteExecCall ["btc_rep_fnc_change", 2];
+   (format ["Turned in %1 dog tags (+%2 reputation)", _count, _count * 0.5]) call CBA_fnc_notify;
 }, {true}] call ace_interact_menu_fnc_createAction;
 [btc_gear_object, 0, ["ACE_MainActions"], _action] call ace_interact_menu_fnc_addActionToObject;
 

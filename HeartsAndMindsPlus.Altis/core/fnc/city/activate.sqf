@@ -56,6 +56,7 @@ _city setVariable ["active", true];
 // Added Player Scaling Variable
 private _CurrentPlayers = count allPlayers;
 private _PlayerScale = ((_CurrentPlayers * 0.08) max 0.8) min 1.5;
+private _tet_enemy_multiplier = (1.5 - ((count btc_hideouts / btc_hideout_n) * 0.5 )) max 1 min 1.5;
 
 private _data_units = _city getVariable ["data_units", []];
 private _data_animals = _city getVariable ["data_animals", []];
@@ -257,10 +258,10 @@ if (
 
 if (_has_ho && {!(_city getVariable ["ho_units_spawned", false])}) then {
     _city setVariable ["ho_units_spawned", true];
-    [_city, 20, 10 + round (_p_mil_group_ratio * random 6), "SENTRY"] call btc_mil_fnc_create_group;
-    [_city, 120, 1 + round random 2, "SENTRY"] call btc_mil_fnc_create_group;
-    [_city, 120, 1 + round random 2, "SENTRY"] call btc_mil_fnc_create_group;
-    private _random = random 1;
+    [_city, 20, 10 + round (_p_mil_group_ratio * _tet_enemy_multiplier * random 6), "SENTRY"] call btc_mil_fnc_create_group;
+    [_city, 120, round (1 * _tet_enemy_multiplier) + round random 2, "SENTRY"] call btc_mil_fnc_create_group;
+    [_city, 120, round (1 * _tet_enemy_multiplier) + round random 2, "SENTRY"] call btc_mil_fnc_create_group;
+    private _random = random (1 * _tet_enemy_multiplier);
     private _pos = getPos _city;
     switch (true) do {
         case (_random <= 0.3) : {};
@@ -275,7 +276,7 @@ if (_has_ho && {!(_city getVariable ["ho_units_spawned", false])}) then {
         };
     };
     if (btc_p_veh_armed_ho) then {
-        [[_city, _spawningRadius, 1, btc_type_motorized_armed, 2 + round random 4], btc_city_fnc_send] call btc_delay_fnc_exec;
+        [[_city, _spawningRadius, 1, btc_type_motorized_armed, round (_tet_enemy_multiplier * 2) + round random 3], btc_city_fnc_send] call btc_delay_fnc_exec;
     };
 };
 
