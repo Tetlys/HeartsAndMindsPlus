@@ -58,6 +58,7 @@ roleArsenal = {
 		"V_PlateCarrierSpec_rgr",
         //BACKPACK
 		"B_Carryall_mcamo",
+		"ace_gunbag",
 		//NVGS		
 		"ACE_NVG_Gen4",
         //BINOCULARS
