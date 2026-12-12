@@ -92,6 +92,7 @@ roleArsenal = {
 		"B_Kitbag_cbr",
 		"B_Kitbag_tan",
 		"B_Parachute",
+		"ace_gunbag",
 		//TFARbackpack
 		"tfw_ilbe_whip_coy",
 		"tfw_ilbe_whip_d",
