@@ -37,8 +37,9 @@ private _marker = createMarker [format ["%1", _pos], _pos];
 //_marker setMarkerText ([_marker_name, format ["%1m", _radius]] select (_marker_name isEqualTo ""));
 _marker setMarkerSize [_radius, _radius];
 _marker setMarkerShape "ELLIPSE";
-_marker setMarkerColor "ColorYellow";
-_marker setMarkerAlpha 0.3;
+_marker setMarkerColor "ColorRed";
+_marker setMarkerBrush "SolidBorder";
+_marker setMarkerAlpha 0.2;
 
 btc_cache_markers pushBack _marker;
 
