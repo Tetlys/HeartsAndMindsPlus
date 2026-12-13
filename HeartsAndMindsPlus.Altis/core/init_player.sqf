@@ -84,7 +84,7 @@ btc_intro_done = [] spawn btc_respawn_fnc_intro;
         ["4cfe87e9086ce0306dcaed4952b0963ff72fcedc", "@Reduced Haze Mod v3.1"],
         ["9c9eb99eb843419b064cd0c5023abd6a8371e74c", "Enhanced GPS"],
         ["529cc52b1f317f39f4fc44a5be4d49d726452a4c", "Reactive Building Effects PLUS"],
-        ["ca1f0b8bc75e193da9a6ef7026b93fadc9d19e7d", "JSRS Soundmod 2025 - Version 4.0.0.12"],
+        ["8b2287af05402e2e07aa89f7015b50b5e9ce21f5","JSRS Soundmod 2025 - v4.3.0.4"],
         ["7254b966e432a9ac91b373200d94efc54f951f8f", "A3 Additional Measurements"],
         ["7789a7bf631f51e59c971409e5a466f20ee97acd", "ANZACSAS Enhanced Missile Smoke and Lighting Efx Mod 1.4"],
         ["873f66628150d9a256c7f098a8e53e8f69f901fa", "@Cinematic Lens Flare"],
