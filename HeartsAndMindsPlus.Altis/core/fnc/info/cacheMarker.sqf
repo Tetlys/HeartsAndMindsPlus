@@ -35,6 +35,10 @@ params [
 private _marker = createMarker [format ["%1", _pos], _pos];
 //_marker setMarkerType "hd_unknown";
 _marker setMarkerText ([_marker_name, format ["%1m", _radius]] select (_marker_name isEqualTo ""));
+_radius = [
+    btc_cache_info,
+    parseNumber (_marker_name splitString " " select 0)
+] select !(_marker_name isEqualTo "");
 _marker setMarkerSize [_radius, _radius];
 _marker setMarkerShape "ELLIPSE";
 _marker setMarkerColor "ColorRed";
