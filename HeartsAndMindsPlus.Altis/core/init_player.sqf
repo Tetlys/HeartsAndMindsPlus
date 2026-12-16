@@ -84,7 +84,7 @@ btc_intro_done = [] spawn btc_respawn_fnc_intro;
         ["4cfe87e9086ce0306dcaed4952b0963ff72fcedc", "@Reduced Haze Mod v3.1"],
         ["9c9eb99eb843419b064cd0c5023abd6a8371e74c", "Enhanced GPS"],
         ["529cc52b1f317f39f4fc44a5be4d49d726452a4c", "Reactive Building Effects PLUS"],
-        ["8b2287af05402e2e07aa89f7015b50b5e9ce21f5","JSRS Soundmod 2025 - v4.3.0.4"],
+        ["a780dc669f70dd3920a630b069417c339dec9cb8","JSRS Soundmod 2025 - v4.3.0.5"],
         ["7254b966e432a9ac91b373200d94efc54f951f8f", "A3 Additional Measurements"],
         ["7789a7bf631f51e59c971409e5a466f20ee97acd", "ANZACSAS Enhanced Missile Smoke and Lighting Efx Mod 1.4"],
         ["873f66628150d9a256c7f098a8e53e8f69f901fa", "@Cinematic Lens Flare"],
@@ -100,7 +100,8 @@ btc_intro_done = [] spawn btc_respawn_fnc_intro;
         ["1fe3540a3f6686c8cfec8038c89b36ffefecbe8a", "Some Effects Rework: Blood Impact"],
         ["375465a440e9e1255ffacd62e0738b63235aab20", "@Splendid Smoke Rework"],
         ["e57702699ef313e448ac3dcd929eaa2e8b1946c9", "Splendid Lighting Plus"],
-        ["5265ebaaf05d6f3c55c2c3fad107a95acfa06610", "ITN Beta"]
+        ["5265ebaaf05d6f3c55c2c3fad107a95acfa06610", "ITN Beta"],
+        ["351a9a5fa8daad5ddfdc3ccd28c3b907aee174a2","Discord Rich Presence v2.1"]
     ];
 
     private _loadedMods = (getLoadedModsInfo select {
