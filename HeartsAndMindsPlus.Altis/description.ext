@@ -105,3 +105,15 @@ disableChannels[] = {
     { 4, true, true },
     { 5, true, true }
 };
+
+class CfgDiscordRichPresence {
+    applicationID="1582828238273515633";             // Provided by discord
+    defaultDetails="EDEN EU#1 | Discord.gg/7TXaQa7sEv";            // Upper text
+    defaultState="The-Eden.xyz";              // Lower text  
+    defaultLargeImageKey="edenlogo";      // Large image
+    defaultLargeImageText="";     // Large image hover text
+    defaultSmallImageKey="";      // Small image
+    defaultSmallImageText="";     // Small image hover text
+    defaultButtons[]={};          // Button texts and urls
+    useTimeElapsed=1;             // Show time elapsed since the player connected (1 - true, 0 - false)
+};
