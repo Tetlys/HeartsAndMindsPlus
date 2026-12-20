@@ -61,7 +61,7 @@ btc_intro_done = [] spawn btc_respawn_fnc_intro;
         ["915d3cf265b56c3d989b3a2f8e24e733b95c06c7", "@ILBE Assault Pack - Rewrite"],
         ["b97b5af68d9edc0420fd12c0de08aa1ee160788a", "Freestyles Crash Landing"],
         ["4db3ee0e57f02fb58d5519ec13463c2b1756e137", "M224 60mm Mortar (ACE)"],
-        ["3f04c7e1b0e3f150c0432e788325d014cd37bd10", "3den Enhanced v8.8.5"],
+        ["e73c53cdab9464d70f8863e32177367280a9e12d", "3den Enhanced v8.8.6"],
         ["d21f10f9205a2236d6c0b2ce3975dd0048b4e6c0", "LAMBS Suppression"],
         ["8780fa217bf5791806c07cb5b8ed11db8cbb43e8", "LAMBS RPG"],
         ["cabec9c28e83633870177ff61314ef004e79f6e4", "@@75th_Ranger_Regiment_Light_Independence_Package"],
