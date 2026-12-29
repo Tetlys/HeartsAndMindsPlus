@@ -42,7 +42,7 @@ btc_intro_done = [] spawn btc_respawn_fnc_intro;
         ["11e2851ba4154d181b57602ebaf0c2c5a8cda84a", "CUP Terrains - Maps 1.16.0"],
         ["fbc1f582c89f11919f9c6ead5d842e6c1aea9b71", "Enhanced Movement"],
         ["e63593dc680abfeeafdc3a5d7d82283a15a48307", "3CB Factions"],
-        ["3406e0e8623ef504603dca555775474c6bf83cac", "KAT - Advanced Medical"],
+        ["1d4aa1701a348799ef8a3e882a92d91efdbbae58", "KAT - Advanced Medical"],
         ["159d9ecca032db4ab5861ff6f9ddb6575097ddfa", "@AI avoids prone"],
         ["ff6e6b2693092b1318010caca04d09e3bf3e9bfa", "@CH View Distance"],
         ["435814883f25ef55474bfe15ac9ebe0dc0cd1780", "cTab - Blue Force Tracking"],
@@ -78,13 +78,13 @@ btc_intro_done = [] spawn btc_respawn_fnc_intro;
         ["0bae37ad7c7529e5bd577ba55d8b64f58e34966c", "@Turret Enhanced"],
         ["1b2150d92c725570e88bc6fd51ae7f16ba20e8cf", "Fawks' Enhanced NVGs"],
         ["29da0bc1b2084c08cba724b3233b379ef05cdfd6", "Enhanced Map Ace Version"],
-        ["3e5fdda876e51fb920d5281e9d299a8de0d1064f","@A3 Thermal Improvement"],
+        ["3e5fdda876e51fb920d5281e9d299a8de0d1064f", "@A3 Thermal Improvement"],
         ["fa8db044c2449f15ef7c800065e1ea8eea6c7d41", "@Enhanced Soundscape"],
         ["0735646b6b0a8984ec7b1d410ec79a42972f4960", "@Simple MapTools"],
         ["4cfe87e9086ce0306dcaed4952b0963ff72fcedc", "@Reduced Haze Mod v3.1"],
         ["9c9eb99eb843419b064cd0c5023abd6a8371e74c", "Enhanced GPS"],
         ["529cc52b1f317f39f4fc44a5be4d49d726452a4c", "Reactive Building Effects PLUS"],
-        ["a780dc669f70dd3920a630b069417c339dec9cb8","JSRS Soundmod 2025 - v4.3.0.5"],
+        ["68d50c62de6e132e0524472de2bd4db08fdf95a2", "JSRS Soundmod 2025 - v4.3.0.6"],
         ["7254b966e432a9ac91b373200d94efc54f951f8f", "A3 Additional Measurements"],
         ["7789a7bf631f51e59c971409e5a466f20ee97acd", "ANZACSAS Enhanced Missile Smoke and Lighting Efx Mod 1.4"],
         ["873f66628150d9a256c7f098a8e53e8f69f901fa", "@Cinematic Lens Flare"],
@@ -101,7 +101,7 @@ btc_intro_done = [] spawn btc_respawn_fnc_intro;
         ["375465a440e9e1255ffacd62e0738b63235aab20", "@Splendid Smoke Rework"],
         ["e57702699ef313e448ac3dcd929eaa2e8b1946c9", "Splendid Lighting Plus"],
         ["5265ebaaf05d6f3c55c2c3fad107a95acfa06610", "ITN Beta"],
-        ["351a9a5fa8daad5ddfdc3ccd28c3b907aee174a2","Discord Rich Presence v2.1"]
+        ["351a9a5fa8daad5ddfdc3ccd28c3b907aee174a2", "Discord Rich Presence v2.1"]
     ];
 
     private _loadedMods = (getLoadedModsInfo select {
