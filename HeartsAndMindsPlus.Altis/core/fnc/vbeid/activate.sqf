@@ -37,6 +37,38 @@ _group setSpeedMode "FULL";
 
 _vehicle forceFlagTexture "\A3\Data_F\Flags\flag_CSAT_CO.paa";
 
-[driver _vehicle] call btc_ied_fnc_suicider_active;
+private _targetPos = getPosATL _target;
+_driver doMove _targetPos;
 
-(driver _vehicle) doMove (getPosATL _target);
+[_vehicle, _driver] spawn {
+    params ["_vehicle", "_driver"];
+
+    waitUntil {
+        sleep 10;
+        isNull _vehicle ||
+        {!alive _vehicle} ||
+        {isNull _driver} ||
+        {!alive _driver} ||
+        {moveToCompleted _driver}
+    };
+
+    if (
+        isNull _vehicle ||
+        {!alive _vehicle} ||
+        {isNull _driver} ||
+        {!alive _driver}
+    ) exitWith {};
+
+    private _players = allPlayers select {
+        alive _x &&
+        {side group _x isEqualTo btc_player_side} &&
+        {!captive _x} &&
+        {_x distance _vehicle <= 30}
+    };
+
+    if (_players isNotEqualTo []) then {
+        [_driver] call btc_ied_fnc_suicider_active;
+    } else {
+        _vehicle setVariable ["btc_vbeid_active", false, true];
+    };
+};
