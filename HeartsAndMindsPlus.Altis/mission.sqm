@@ -5,14 +5,14 @@ class EditorData
 	angleGridStep=0.2617994;
 	scaleGridStep=1;
 	autoGroupingDist=10;
-	toggles=513;
+	toggles=1;
 	mods[]=
 	{
 		"3denEnhanced"
 	};
 	class ItemIDProvider
 	{
-		nextID=2531;
+		nextID=2538;
 	};
 	class MarkerIDProvider
 	{
@@ -24,10 +24,10 @@ class EditorData
 	};
 	class Camera
 	{
-		pos[]={4822.4155,23.221146,5574.4746};
-		dir[]={0.88448197,-0.41193157,0.21965443};
-		up[]={0.39987668,0.91115242,0.099307485};
-		aside[]={0.24105331,6.1269384e-07,-0.97062403};
+		pos[]={4836.5264,14.801805,5594.4185};
+		dir[]={0.77969235,-0.3962062,0.48505923};
+		up[]={0.33645159,0.91813511,0.20931037};
+		aside[]={0.52827466,9.3132257e-08,-0.84916669};
 	};
 };
 binarizationWanted=0;
@@ -12627,7 +12627,7 @@ class Mission
 							alpha=0.42799053;
 							a=0.5;
 							b=0.5;
-							angle=53.559246;
+							angle=53.559238;
 							id=37;
 						};
 					};
@@ -21068,7 +21068,7 @@ class Mission
 					dataType="Object";
 					class PositionInfo
 					{
-						position[]={4846.8335,4.7214384,5603.9111};
+						position[]={4847.1021,4.7214384,5603.7568};
 						angles[]={0,3.4946101,0};
 					};
 					side="West";

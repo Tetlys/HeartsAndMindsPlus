@@ -34,7 +34,7 @@ btc_intro_done = [] spawn btc_respawn_fnc_intro;
     tet_requiredmods = [
         ["61c978624a2db57eb346531485d35a792d58f536","EW Drone Jammer"],
         ["1133d80490853e300447b4804c3519b60a40183d","FPV Drone Crocus Enhanced"],
-        ["aca6c77bb82b274c7388c2bb28514bfbec999cee","CQB Interactions"],
+        ["fbf0682de0edeb563b8d8c4bb57da657b3685c05","CQB Interactions"],
         ["18903747bc7902b84d1089d4685f3d49d12894a0","UkrARMY: UKRAINIAN ARMED FORCES GEAR"],
         ["262e30d8b113053e0e8a86c5750d49aeb9ee0be2","@RHS Plus"],
         ["c8377a00bb1ba8f01c10d821473e62a88500675c","IceBreakr's Yulakia v1.35"],

@@ -70,7 +70,7 @@ roleArsenal = {
 		"Gen2_fs_mex_gloves_salomon_mc_tape_2",
 		"Gen2_fs_mex_gloves_salomon_mm14_tape_2",
 		"Gen2_rs_mex_gloves_salomon_mc_tape_2_1",
-		"Gen2_rs_mex_gloves_salomon_mm14_tape_2_1"
+		"Gen2_rs_mex_gloves_salomon_mm14_tape_2_1",
 		"Gen2_rs_mex_gloves_salomon_mm14_tape_2",
 		"Gen2_rs_mex_gloves_salomon_mc_tape_2",
         //VEST
