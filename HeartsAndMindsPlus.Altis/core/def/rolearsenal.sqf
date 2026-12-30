@@ -65,6 +65,14 @@ roleArsenal = {
 		"ranger_patagonia_mc_4",
 		"ranger_patagonia_mc_3",
 		"ranger_patagonia_mc_2",
+		"Gen2_fs_mex_gloves_salomon_mc_tape_2_1",
+		"Gen2_fs_mex_gloves_salomon_mm14_tape_2_1",
+		"Gen2_fs_mex_gloves_salomon_mc_tape_2",
+		"Gen2_fs_mex_gloves_salomon_mm14_tape_2",
+		"Gen2_rs_mex_gloves_salomon_mc_tape_2_1",
+		"Gen2_rs_mex_gloves_salomon_mm14_tape_2_1"
+		"Gen2_rs_mex_gloves_salomon_mm14_tape_2",
+		"Gen2_rs_mex_gloves_salomon_mc_tape_2",
         //VEST
 		"ranger_avs_1pl",
 		"ranger_avs_1ps",
@@ -360,6 +368,22 @@ roleArsenal = {
 		"ACE_microDAGR",
 		"ACE_wirecutter",
 		"ACE_M26_Clacker",
+		"EWDJ_CamoNet_Woodland",
+		"EWDJ_CableAntenna",
+		"EWDJ_BatteryD",
+		"EWDJ_SolarKit",
+		"EWDJ_Handheld",
+		"EWDJ_HADS_Tablet",
+		"EWDJ_HADS_FrameKit",
+		"EWDJ_HADS_HeadKit",
+		"EWDJ_HADS_PanelKit",
+		"EWDJ_AntennaStandard",
+		"EWDJ_GroundJammerKit",
+		"EWDJ_GeneratorKit",
+		"EWDJ_CablePower",
+		"EWDJ_YagiKit",
+		"EWDJ_FuelCan",
+		"EWDJ_JammerBattery",
 		//MEDICAL
 		"kat_AFAk",
 		"kat_IFAK",
@@ -456,6 +480,8 @@ roleArsenal = {
 		"B_Respawn_TentDome_F",
 		"B_UAV_01_backpack_F",
 		"B_UAV_06_backpack_F",
+		"B_Crocus_AT_Bag",
+		"B_Crocus_AP_Bag",
 		"B_UavTerminal",
 		"ACE_Banana",
 		"optic_SOS",
@@ -492,7 +518,6 @@ roleArsenal = {
     ];
 
     Private _CO = [
-        //VEST
 		 //PRIMARY
 		"rhs_weap_hk416d10",
 		"rhs_weap_hk416d10_m320",
