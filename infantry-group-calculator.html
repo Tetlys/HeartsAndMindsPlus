@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Infantry Group Calculator</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: #111827;
+      color: #e5e7eb;
+    }
+    body { margin: 0; padding: 28px 16px; }
+    main { max-width: 780px; margin: auto; }
+    h1 { margin: 0 0 8px; font-size: 1.7rem; }
+    .intro { color: #aab5c6; margin: 0 0 24px; }
+    .panel { background: #1f2937; border: 1px solid #374151; border-radius: 12px; padding: 20px; margin: 14px 0; }
+    .control { margin: 18px 0; }
+    .control:first-child { margin-top: 0; }
+    .control:last-child { margin-bottom: 0; }
+    .label-row { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 8px; }
+    label { font-weight: 600; }
+    output { color: #93c5fd; font-variant-numeric: tabular-nums; font-weight: 700; }
+    input[type="range"] { width: 100%; accent-color: #60a5fa; }
+    .hint { color: #9ca3af; font-size: .9rem; margin-top: 5px; }
+    .results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .result { background: #111827; border-radius: 8px; padding: 14px; }
+    .result span { display: block; color: #9ca3af; font-size: .88rem; }
+    .result strong { display: block; margin-top: 4px; font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+    .total { border: 1px solid #2563eb; }
+    .total strong { color: #93c5fd; font-size: 1.8rem; }
+    .breakdown { margin-top: 16px; line-height: 1.7; font-variant-numeric: tabular-nums; }
+    .note { color: #9ca3af; font-size: .88rem; margin: 14px 0 0; }
+    @media (max-width: 520px) { .results { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Infantry Group Calculator</h1>
+    <p class="intro">Estimate infantry from the group cap, military density, group sizes, and composition shares.</p>
+
+    <section class="panel" aria-label="Group count settings">
+      <div class="control">
+        <div class="label-row"><label for="groupCap">Maximum groups for this objective</label><output id="groupCapOut"></output></div>
+        <input id="groupCap" type="range" min="1" max="40" step="1" value="25">
+      </div>
+      <div class="control">
+        <div class="label-row"><label for="density">Military density</label><output id="densityOut"></output></div>
+        <input id="density" type="range" min="0" max="100" step="1" value="100">
+        <div class="hint">Effective groups = floor(group cap × density).</div>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Group composition settings">
+      <div class="control">
+        <div class="label-row"><label for="smallSize">Small group size</label><output id="smallSizeOut"></output></div>
+        <input id="smallSize" type="range" min="1" max="12" step="1" value="2">
+      </div>
+      <div class="control">
+        <div class="label-row"><label for="smallShare">Small group share</label><output id="smallShareOut"></output></div>
+        <input id="smallShare" type="range" min="0" max="100" step="1" value="30">
+      </div>
+      <div class="control">
+        <div class="label-row"><label for="mediumSize">Medium group size</label><output id="mediumSizeOut"></output></div>
+        <input id="mediumSize" type="range" min="1" max="20" step="1" value="5">
+      </div>
+      <div class="control">
+        <div class="label-row"><label for="mediumShare">Medium group share</label><output id="mediumShareOut"></output></div>
+        <input id="mediumShare" type="range" min="0" max="100" step="1" value="50">
+        <div class="hint">This slider is limited so small + medium shares cannot exceed 100%.</div>
+      </div>
+      <div class="control">
+        <div class="label-row"><label for="largeSize">Large group size</label><output id="largeSizeOut"></output></div>
+        <input id="largeSize" type="range" min="1" max="30" step="1" value="12">
+      </div>
+      <div class="hint">Large group share is the remaining percentage: 100% − small share − medium share.</div>
+    </section>
+
+    <section class="panel" aria-live="polite" aria-label="Spawn estimate">
+      <div class="results">
+        <div class="result"><span>Effective groups</span><strong id="effectiveGroups">—</strong></div>
+        <div class="result total"><span>Estimated infantry</span><strong id="totalUnits">—</strong></div>
+      </div>
+      <div class="breakdown" id="breakdown"></div>
+      <p class="note">Group shares are rounded to whole groups using the largest-remainder method, so the three group counts always add up to the effective group count.</p>
+    </section>
+  </main>
+
+  <script>
+    const controls = ["groupCap", "density", "smallSize", "smallShare", "mediumSize", "mediumShare", "largeSize"];
+
+    function distributeGroups(total, shares) {
+      const exact = shares.map(share => total * share / 100);
+      const counts = exact.map(Math.floor);
+      let remaining = total - counts.reduce((sum, count) => sum + count, 0);
+      const order = exact.map((value, index) => ({
+        index,
+        remainder: value - counts[index]
+      })).sort((a, b) => b.remainder - a.remainder || a.index - b.index);
+
+      for (let i = 0; i < remaining; i++) counts[order[i].index]++;
+      return counts;
+    }
+
+    function update() {
+      const groupCap = Number(document.getElementById("groupCap").value);
+      const density = Number(document.getElementById("density").value);
+      const smallShare = Number(document.getElementById("smallShare").value);
+      const mediumShareControl = document.getElementById("mediumShare");
+      mediumShareControl.max = 100 - smallShare;
+      if (Number(mediumShareControl.value) > Number(mediumShareControl.max)) {
+        mediumShareControl.value = mediumShareControl.max;
+      }
+      const mediumShare = Number(mediumShareControl.value);
+      const largeShare = 100 - smallShare - mediumShare;
+
+      const sizes = [
+        Number(document.getElementById("smallSize").value),
+        Number(document.getElementById("mediumSize").value),
+        Number(document.getElementById("largeSize").value)
+      ];
+      const effectiveGroups = Math.floor(groupCap * density / 100);
+      const groupCounts = distributeGroups(effectiveGroups, [smallShare, mediumShare, largeShare]);
+      const unitCounts = groupCounts.map((count, index) => count * sizes[index]);
+      const totalUnits = unitCounts.reduce((sum, count) => sum + count, 0);
+
+      document.getElementById("groupCapOut").textContent = `${groupCap} groups`;
+      document.getElementById("densityOut").textContent = `${density}%`;
+      document.getElementById("smallSizeOut").textContent = `${sizes[0]} soldiers`;
+      document.getElementById("smallShareOut").textContent = `${smallShare}%`;
+      document.getElementById("mediumSizeOut").textContent = `${sizes[1]} soldiers`;
+      document.getElementById("mediumShareOut").textContent = `${mediumShare}%`;
+      document.getElementById("largeSizeOut").textContent = `${sizes[2]} soldiers`;
+      document.getElementById("effectiveGroups").textContent = effectiveGroups;
+      document.getElementById("totalUnits").textContent = totalUnits;
+      document.getElementById("breakdown").innerHTML = [
+        `Small: ${groupCounts[0]} groups × ${sizes[0]} = ${unitCounts[0]} soldiers (${smallShare}%)`,
+        `Medium: ${groupCounts[1]} groups × ${sizes[1]} = ${unitCounts[1]} soldiers (${mediumShare}%)`,
+        `Large: ${groupCounts[2]} groups × ${sizes[2]} = ${unitCounts[2]} soldiers (${largeShare}%)`
+      ].join("<br>");
+    }
+
+    controls.forEach(id => document.getElementById(id).addEventListener("input", update));
+    update();
+  </script>
+</body>
+</html>

@@ -27,8 +27,39 @@ params [
 private _locations = configfile >> "cfgworlds" >> worldname >> "names";
 
 //MAP CONFIG - Remove unwanted objective types
-private _citiesType = ["NameVillage", "NameCity", "NameCityCapital", "NameLocal", "Hill", "Airport", "VegetationFir", "Strategic", "BorderCrossing", "VegetationBroadleaf", "StrongpointArea", "ViewPoint"]; // , "VegetationVineyard", "StrongpointArea", "ViewPoint"
+private _citiesType = ["NameVillage", "NameCity", "NameCityCapital", "NameLocal", "Hill", "Airport", "VegetationFir", "Strategic", "BorderCrossing", "VegetationBroadleaf", "StrongpointArea", "ViewPoint"]; // , "VegetationVineyard", 
 if (btc_p_sea) then {_citiesType pushBack "NameMarine";};
+
+private _minimumSpacing = 400;
+private _defaultCachingRadius = 125;
+
+private _radiusByType = createHashMapFromArray [
+    ["Hill", 125],
+    ["NameLocal", 150],
+    ["BorderCrossing", 175],
+    ["NameVillage", 200],
+    ["NameMarine", 200],
+    ["StrongpointArea", 250],
+    ["Strategic", 250],
+    ["NameCity", 350],
+    ["Airport", 400],
+    ["NameCityCapital", 500]
+];
+
+private _priorityByType = createHashMapFromArray [
+    ["Airport", 1],
+    ["NameCityCapital", 1],
+    ["Strategic", 2],
+    ["StrongpointArea", 2],
+    ["NameCity", 3],
+    ["BorderCrossing", 3],
+    ["NameVillage", 4],
+    ["NameMarine", 5],
+    ["NameLocal", 6],
+    ["Hill", 6]
+];
+
+private _candidates = [];
 
 btc_city_all = createHashMap;
 for "_id" from 0 to (count _locations - 1) do {
@@ -58,8 +89,6 @@ for "_id" from 0 to (count _locations - 1) do {
             };
         }; 
         private _name = getText(_current >> "name");
-        private _cachingRadius = getNumber(_current >> "RadiusA") + getNumber(_current >> "RadiusB");
-        _cachingRadius = (_cachingRadius max 160) min 800;
 
         if (btc_city_blacklist find _name >= 0) exitWith {};
 
@@ -68,10 +97,97 @@ for "_id" from 0 to (count _locations - 1) do {
         if ((getMarkerPos "btc_base") inArea [_position, 500, 500, 0, false]) exitWith {};
         
 
-        [_position, _type, _name, _cachingRadius, false, _id] call btc_city_fnc_create;
+        private _cachingRadius = _radiusByType getOrDefault [
+            _type,
+            _defaultCachingRadius
+        ];
+        private _priority = _priorityByType getOrDefault [_type, 6];
+
+        _candidates pushBack [
+            _priority,
+            configName _current,
+            _name,
+            _type,
+            _position,
+            _cachingRadius,
+            _id
+        ];
     };
 };
 
+_candidates = [
+    _candidates,
+    [],
+    {
+        format ["%1|%2", _x select 0, _x select 1]
+    },
+    "ASCEND"
+] call BIS_fnc_sortBy;
+
+private _accepted = [];
+private _rejected = [];
+
+{
+    private _candidate = _x;
+    private _position = _candidate select 4;
+
+    private _nearestAccepted = [];
+    private _nearestDistance = 999999;
+
+    {
+        private _acceptedPosition = _x select 4;
+        private _distance = _position distance2D _acceptedPosition;
+
+        if (_distance < _nearestDistance) then {
+            _nearestDistance = _distance;
+            _nearestAccepted = _x;
+        };
+    } forEach _accepted;
+
+    if (_nearestDistance < _minimumSpacing) then {
+        _rejected pushBack [
+            _candidate,
+            _nearestAccepted,
+            _nearestDistance
+        ];
+    } else {
+        _accepted pushBack _candidate;
+    };
+} forEach _candidates;
+
+if (btc_debug) then {
+    {
+        private _candidate = _x select 0;
+        private _nearestAccepted = _x select 1;
+        private _nearestDistance = round (_x select 2);
+
+        private _marker = createMarker [
+            format ["btc_city_rejected_%1", _candidate select 6],
+            _candidate select 4
+        ];
+
+        _marker setMarkerType "mil_dot";
+        _marker setMarkerColor "ColorRed";
+        _marker setMarkerText format [
+            "REJECTED: %1 (%2) - too close to %3 (%4m)",
+            _candidate select 2,
+            _candidate select 3,
+            _nearestAccepted select 2,
+            _nearestDistance
+        ];
+    } forEach _rejected;
+};
+
+{
+    [
+        _x select 4,
+        _x select 3,
+        _x select 2,
+        _x select 5,
+        false,
+        _x select 6
+    ] call btc_city_fnc_create;
+} forEach _accepted;
 
 
 private _cities = values btc_city_all;
