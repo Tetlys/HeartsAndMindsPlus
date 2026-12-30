@@ -25,9 +25,17 @@ params [
     ["_city_all", values btc_city_all, [[]]]
 ];
 
-private _useful = _city_all select {_x getVariable ["occupied", false] && {!(_x getVariable ["type", ""] in ["NameLocal", "Hill", "NameMarine"])}};
+private _useful = _city_all select {
+    _x getVariable ["occupied", false] &&
+    {!(_x getVariable ["type", ""] in ["NameLocal", "Hill", "NameMarine"])} &&
+    {!(_x getVariable ["has_ho", false])}
+};
 
-if (_useful isEqualTo []) then {_useful = _city_all;};
+if (_useful isEqualTo []) then {
+    _useful = _city_all select {
+        !(_x getVariable ["has_ho", false])
+    };
+};
 
 private _city = selectRandom _useful;
 

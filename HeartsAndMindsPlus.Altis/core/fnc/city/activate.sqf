@@ -37,7 +37,7 @@ params [
 ];
 
 // CHANGE THE NUMBER VV HERE TO LOWER OR RAISE POINT CAP
-if (Points_Active >= 4) exitWith {["Point Proc Limit Reached"] remoteExec ["CBA_fnc_notify"];};
+if (Points_Active >= 6) exitWith {["Point Proc Limit Reached"] remoteExec ["CBA_fnc_notify"];};
 Points_Active = Points_Active + 1;
 
 publicVariable "Points_Active";
@@ -52,10 +52,9 @@ _city setVariable ["active", true];
 // _citysound = getpos _city 
 // Attach the sound name as a variable - Use _city to get pos for a playsound3D
 
-
 // Added Player Scaling Variable
-private _CurrentPlayers = count allPlayers;
-private _PlayerScale = ((_CurrentPlayers * 0.08) max 0.8) min 1.5;
+//private _CurrentPlayers = count allPlayers;
+//private _PlayerScale = ((_CurrentPlayers * 0.08) max 0.8) min 1.5;
 private _tet_enemy_multiplier = (1.5 - ((count btc_hideouts / btc_hideout_n) * 0.5 )) max 1 min 1.5;
 
 private _data_units = _city getVariable ["data_units", []];
@@ -124,33 +123,105 @@ if (_data_units isNotEqualTo []) then {
 } else {
     // Maximum number of enemy group
     private _numberOfGroup = (switch _type do {
-        case "Hill" : {10};
-        case "VegetationFir" : {10};
-        case "BorderCrossing" : {16};
-        case "NameLocal" : {18};
-        case "StrongpointArea" : {20};
-        case "NameVillage" : {18};
-        case "NameCity" : {22};
-        case "NameCityCapital" : {25};
-        case "Airport" : {22};
-        case "NameMarine" : {5}; 
-        case "VegetationVineyard" : {10};
-        case "Strategic" : {16};
-        default {10};
-    });
+    case "Hill" : {10};
+    case "VegetationFir" : {10};
+    case "BorderCrossing" : {16};
+    case "NameLocal" : {18};
+    case "StrongpointArea" : {20};
+    case "NameVillage" : {18};
+    case "NameCity" : {22};
+    case "NameCityCapital" : {25};
+    case "Airport" : {22};
+    case "NameMarine" : {5};
+    case "VegetationVineyard" : {10};
+    case "Strategic" : {16};
+    default {10};
+});
 
-    if (_has_en) then {
-        private _finalNumberOfGroup = floor (_p_mil_group_ratio * _numberOfGroup * _PlayerScale); // Player Scaling Adjusted  * _PlayerScale
-        private _numberOfHouseGroup = _finalNumberOfGroup * btc_p_mil_wp_houseDensity;
-        for "_i" from 1 to round _finalNumberOfGroup do {
-            [
-                _city,
-                [_spawningRadius, _spawningRadius/2] select (_i <= _numberOfHouseGroup),
-                2 + round random 3,
-                [["PATROL", "SENTRY"] selectRandomWeighted [0.7, 0.3], "HOUSE"] select (_i <= _numberOfHouseGroup)
-            ] call btc_mil_fnc_create_group;
+if (_has_en) then {
+    private _smallGroupSize = 2;
+    private _smallGroupShare = 0.20;
+
+    private _mediumGroupSize = 5;
+    private _mediumGroupShare = 0.70;
+
+    private _largeGroupSize = 8;
+    private _largeGroupShare = 0.10;
+
+    private _finalNumberOfGroup = floor (
+        _p_mil_group_ratio * _numberOfGroup
+    );
+
+    private _groupComposition = [
+        [_smallGroupSize, _smallGroupShare],
+        [_mediumGroupSize, _mediumGroupShare],
+        [_largeGroupSize, _largeGroupShare]
+    ];
+
+    private _groupCounts = [];
+    private _groupRemainders = [];
+    private _allocatedGroups = 0;
+
+    {
+        private _exactGroupCount =
+            _finalNumberOfGroup * (_x select 1);
+        private _wholeGroupCount = floor _exactGroupCount;
+
+        _groupCounts pushBack _wholeGroupCount;
+        _groupRemainders pushBack (_exactGroupCount - _wholeGroupCount);
+        _allocatedGroups = _allocatedGroups + _wholeGroupCount;
+    } forEach _groupComposition;
+
+    private _groupsRemaining = _finalNumberOfGroup - _allocatedGroups;
+
+    for "_i" from 1 to _groupsRemaining do {
+        private _largestRemainderIndex = 0;
+
+        for "_j" from 1 to (count _groupRemainders - 1) do {
+            if (
+                (_groupRemainders select _j) >
+                (_groupRemainders select _largestRemainderIndex)
+            ) then {
+                _largestRemainderIndex = _j;
+            };
         };
+
+        _groupCounts set [
+            _largestRemainderIndex,
+            (_groupCounts select _largestRemainderIndex) + 1
+        ];
+        _groupRemainders set [_largestRemainderIndex, -1];
     };
+
+    private _groupSizes = [];
+
+    {
+        private _groupSize = _x select 0;
+        private _groupCount = _groupCounts select _forEachIndex;
+
+        for "_i" from 1 to _groupCount do {
+            _groupSizes pushBack _groupSize;
+        };
+    } forEach _groupComposition;
+
+    private _numberOfHouseGroup = floor (
+        _finalNumberOfGroup * btc_p_mil_wp_houseDensity
+    );
+
+    {
+        private _isHouseGroup = _forEachIndex < _numberOfHouseGroup;
+
+        [
+            _city,
+            [_spawningRadius, _spawningRadius / 2] select _isHouseGroup,
+            _x,
+            [
+                ["PATROL", "SENTRY"] selectRandomWeighted [0.8, 0.2],
+                "HOUSE"
+            ] select _isHouseGroup
+        ] call btc_mil_fnc_create_group;
+    } forEach _groupSizes;
+};
 
     if !(_type in ["Hill", "NameMarine"]) then {
         ([_city, _spawningRadius/2] call btc_city_fnc_getHouses) params ["_housesEntrerable", "_housesNotEntrerable"];
@@ -169,7 +240,7 @@ if (_data_units isNotEqualTo []) then {
                 case "Strategic" : {6};
                 default {3};
             });
-            [_housesEntrerable+_housesNotEntrerable, round (_p_mil_static_group_ratio * _numberOfStatic * _PlayerScale), _city] call btc_mil_fnc_create_staticOnRoof;
+            [_housesEntrerable+_housesNotEntrerable, round (_p_mil_static_group_ratio * _numberOfStatic), _city] call btc_mil_fnc_create_staticOnRoof;
         };
 
         // Spawn civilians
@@ -226,12 +297,12 @@ if (_city getVariable ["spawn_more", false]) then {
         [
             _city,
             [_spawningRadius, _spawningRadius/2] select (_i <= _numberOfHouseGroup),
-            4 + round random 3,
+            2 + round random 2,
             ["PATROL", "HOUSE"] select (_i <= _numberOfHouseGroup)
         ] call btc_mil_fnc_create_group;
     };
     if (btc_p_veh_armed_spawn_more) then {
-        [[_city, _spawningRadius, 1, btc_type_motorized_armed, 1 + round random 3 + round _PlayerScale], btc_city_fnc_send] call btc_delay_fnc_exec;
+        [[_city, _spawningRadius, 1, btc_type_motorized_armed, 1 + round random 2], btc_city_fnc_send] call btc_delay_fnc_exec;
     };
 };
 
@@ -245,22 +316,22 @@ if (
             [btc_cache_pos, 8, 3, "HOUSE"] call btc_mil_fnc_create_group;
             [btc_cache_pos, 50, 4, "SENTRY"] call btc_mil_fnc_create_group;
         }] call btc_delay_fnc_exec;
-    } else {
+    } else { 
         btc_cache_obj setVariable ["btc_cache_unitsSpawned", true];
 
         [btc_cache_pos, 8, 3, "HOUSE"] call btc_mil_fnc_create_group;
         [btc_cache_pos, 50, 4, "SENTRY"] call btc_mil_fnc_create_group;
         if (btc_p_veh_armed_spawn_more) then {
-            [[_city, _spawningRadius, 1, btc_type_motorized_armed, 1 + round random 4], btc_city_fnc_send] call btc_delay_fnc_exec;
+            [[_city, _spawningRadius, 1, btc_type_motorized_armed, 1 + round random 2], btc_city_fnc_send] call btc_delay_fnc_exec;
         };
     };
 };
 
 if (_has_ho && {!(_city getVariable ["ho_units_spawned", false])}) then {
     _city setVariable ["ho_units_spawned", true];
-    [_city, 20, 10 + round (_p_mil_group_ratio * _tet_enemy_multiplier * random 6), "SENTRY"] call btc_mil_fnc_create_group;
-    [_city, 120, round (1 * _tet_enemy_multiplier) + round random 2, "SENTRY"] call btc_mil_fnc_create_group;
-    [_city, 120, round (1 * _tet_enemy_multiplier) + round random 2, "SENTRY"] call btc_mil_fnc_create_group;
+    [_city, 20,  round (_p_mil_group_ratio * _tet_enemy_multiplier * random 5), "SENTRY"] call btc_mil_fnc_create_group;
+    [_city, 120, round (2 * _tet_enemy_multiplier), "SENTRY"] call btc_mil_fnc_create_group;
+    [_city, 120, round (2 * _tet_enemy_multiplier), "SENTRY"] call btc_mil_fnc_create_group;
     private _random = random (1 * _tet_enemy_multiplier);
     private _pos = getPos _city;
     switch (true) do {
@@ -276,7 +347,7 @@ if (_has_ho && {!(_city getVariable ["ho_units_spawned", false])}) then {
         };
     };
     if (btc_p_veh_armed_ho) then {
-        [[_city, _spawningRadius, 1, btc_type_motorized_armed, round (_tet_enemy_multiplier * 2) + round random 3], btc_city_fnc_send] call btc_delay_fnc_exec;
+        [[_city, _spawningRadius, 1, btc_type_motorized_armed, round (_tet_enemy_multiplier * 3)], btc_city_fnc_send] call btc_delay_fnc_exec;
     };
 };
 
@@ -394,8 +465,11 @@ if (_numberOfCivVeh < _p_civ_max_veh) then {
 };
 
 // VBEID - Start automatic spawning system
-if ((random 2) < 0.5) then { //MOT
-[] call btc_vbeid_fnc_spawner;
+if (
+    (random 2) < 0.5 &&
+    {random (btc_rep_level_high) > btc_global_reputation}
+) then {
+    [] call btc_vbeid_fnc_spawner;
 };
 
 // https://feedback.bistudio.com/T162941
