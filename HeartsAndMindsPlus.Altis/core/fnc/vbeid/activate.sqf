@@ -37,19 +37,20 @@ _group setSpeedMode "FULL";
 
 _vehicle forceFlagTexture "\A3\Data_F\Flags\flag_CSAT_CO.paa";
 
+
 private _targetPos = getPosATL _target;
 _driver doMove _targetPos;
 
-[_vehicle, _driver] spawn {
-    params ["_vehicle", "_driver"];
+[_vehicle, _driver, _targetPos] spawn {
+    params ["_vehicle", "_driver", "_targetPos"];
 
     waitUntil {
-        sleep 10;
+        sleep 1;
         isNull _vehicle ||
         {!alive _vehicle} ||
         {isNull _driver} ||
         {!alive _driver} ||
-        {moveToCompleted _driver}
+        {_vehicle distance2D _targetPos <= 30}
     };
 
     if (
