@@ -26,31 +26,29 @@ if (isNull _vehicle) exitWith {};
 [_vehicle, _activationDistance] spawn {
     params ["_vehicle", "_activationDistance"];
 
-    while {
-        alive _vehicle &&
-        {!(_vehicle getVariable ["btc_vbeid_active", false])}
-    } do {
-        private _players = allPlayers select {
+    while {alive _vehicle} do {
+        private _nearbyPlayers = allPlayers select {
             alive _x &&
             {side group _x isEqualTo btc_player_side} &&
             {!captive _x} &&
-            {_x distance _vehicle <= _activationDistance}
+            {_x distance _vehicle <= (_activationDistance + 500)}
         };
 
-        if (_players isNotEqualTo []) then {
-            [_vehicle, _players select 0] call btc_vbeid_fnc_activate;
-        } else {
-            if (allPlayers findIf {
-                alive _x &&
-                {side group _x isEqualTo btc_player_side} &&
-                {!captive _x} &&
-                {_x distance _vehicle <= (_activationDistance + 500)}
-            } isEqualTo -1) exitWith {
-                {deleteVehicle _x} forEach crew _vehicle;
-                deleteVehicle _vehicle;
+        if (_nearbyPlayers isEqualTo []) exitWith {
+            {deleteVehicle _x} forEach crew _vehicle;
+            deleteVehicle _vehicle;
+        };
+
+        if !(_vehicle getVariable ["btc_vbeid_active", false]) then {
+            private _players = _nearbyPlayers select {
+                _x distance _vehicle <= _activationDistance
+            };
+
+            if (_players isNotEqualTo []) then {
+                [_vehicle, _players select 0] call btc_vbeid_fnc_activate;
             };
         };
-        
-        sleep 5;
+
+        sleep 30;
     };
 };
