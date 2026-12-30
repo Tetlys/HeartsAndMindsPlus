@@ -482,17 +482,21 @@ btc_player_type = ["SoldierWB", "SoldierEB", "SoldierGB"] select ([west, east, i
 // Setup each vehicle with price into tiers here.
 
 _Tier0Array = [
-    ["rhsgref_hidf_canoe", 50],
+    //["rhsgref_hidf_canoe", 50],
     ["UK3CB_B_M1030_NATO", 80],
     ["rhsusf_mrzr4_d", 200],
     ["UK3CB_C_V3S_Recovery", 250],
-    ["C_Offroad_01_F", 500],
-    ["UK3CB_C_LandRover_Open", 500],
-    ["UK3CB_C_LandRover_Closed", 500],
+    ["FP_UAF_Truck_Ammo", 500],
+    ["FP_UAF_Truck_Fuel", 500],
+    ["FP_UAF_Truck_Repair", 500],
+    //["C_Offroad_01_F", 500],
+    //["UK3CB_C_LandRover_Open", 500],
+    //["UK3CB_C_LandRover_Closed", 500],
     ["B_T_Boat_Transport_01_F", 500],
-    ["UK3CB_CW_US_B_EARLY_M151_JEEP_HMG", 600],
+    //["UK3CB_CW_US_B_EARLY_M151_JEEP_HMG", 600],
     ["rhsusf_m1151_m240_v2_usarmy_wd", 750],
-    ["UK3CB_TKA_B_Hilux_Ambulance", 800]
+    //["UK3CB_TKA_B_Hilux_Ambulance", 800]
+    ["bushmaster_ukr_medical", 800]
 ];
 
 _Tier1Array = [
@@ -503,58 +507,71 @@ _Tier1Array = [
     ["UK3CB_MDF_B_Skiff", 1000],
     ["rhsusf_M1084A1P2_B_WD_fmtv_usarmy", 1200],
     ["rhsusf_m1165a1_gmv_m2_m240_socom_d", 1500],
-    ["rhsusf_m113_usarmy_medical", 1500],
-    ["B_APC_Tracked_01_CRV_F", 1800],
-    ["B_UGV_01_F", 2000],
-    ["UK3CB_UN_B_Cessna_T41", 2000]
+    //["rhsusf_m113_usarmy_medical", 1500],
+    ["FP_UAF_M113_Medivac", 1500],
+    //["B_APC_Tracked_01_CRV_F", 1800],
+    ["FP_UAF_Stryker_MineClearer", 1800]
+    //["B_UGV_01_F", 2000],
+    //["UK3CB_UN_B_Cessna_T41", 2000]
 ];
 
 _Tier2Array = [
-    ["rhsusf_M1238A1_socom_d", 2500],
-    ["rhsusf_M1220_usarmy_wd", 2800],
+    //["rhsusf_M1238A1_socom_d", 2500],
+    //["rhsusf_M1220_usarmy_wd", 2800],
     ["RHS_M119_WD", 3000],
-    ["rhsusf_stryker_m1126_m2_wd", 3000],
-    ["rhsusf_m1240a1_usarmy_wd", 3000],
-    ["UK3CB_B_MaxxPro_M2_US_W", 3000],
-    ["rhsusf_m1240a1_m240_usarmy_wd", 3800],
+    //["rhsusf_stryker_m1126_m2_wd", 3000],
+    ["FP_UAF_Stryker_M2", 3000],
+    //["rhsusf_m1240a1_usarmy_wd", 3000],
+    //["UK3CB_B_MaxxPro_M2_US_W", 3000],
+    //["rhsusf_m1240a1_m240_usarmy_wd", 3800],
     ["rhsusf_mkvsoc", 4500],
-    ["RHS_MELB_MH6M", 5000],
-    ["UK3CB_B_T28Trojan_HIDF_CAS", 6000]
+    ["RHS_MELB_MH6M", 5000]
+    //["UK3CB_B_T28Trojan_HIDF_CAS", 6000]
 ];
 
 _Tier3Array = [
-    ["rhsusf_M1220_M2_usarmy_wd", 4000],
-    ["rhsusf_m1240a1_m2_uik_usarmy_wd", 4500],
+    //["rhsusf_M1220_M2_usarmy_wd", 4000],
+    //["rhsusf_m1240a1_m2_uik_usarmy_wd", 4500],
     ["rhsusf_m1240a1_mk19_uik_usarmy_wd", 5000],
-    ["UK3CB_B_LAV25_US_WDL", 6000],
+    //["UK3CB_B_LAV25_US_WDL", 6000],
     ["RHS_CH_47F", 8000],
     ["RHS_UH60M", 7000],
-    ["RHS_UH60M_MEV2", 8000],
+    //["RHS_UH60M_MEV2", 8000],
+    ["FP_UAF_UH60_Medivac", 8000],
     ["RHS_C130J", 8000],
     ["B_UAV_02_dynamicLoadout_F", 8500],
-    ["UK3CB_LDF_B_L39_PYLON", 12000]
+    //["UK3CB_LDF_B_L39_PYLON", 12000]
+    ["FP_UAF_L159_ALCA", 12000]
 ];
 
 _Tier4Array = [
     ["rhsusf_m1245_m2crows_socom_d", 6000],
-    ["rhsusf_M1238A1_M2_socom_d", 6000],
-    ["rhsusf_CH53E_USMC_GAU21", 9000],
+    //["rhsusf_M1238A1_M2_socom_d", 6000],
+    //["rhsusf_CH53E_USMC_GAU21", 9000],
+    ["FP_UAF_Mi17_Unarmed", 9000],
     ["RHS_MELB_AH6M", 10000],
-    ["B_UGV_01_rcws_F", 12000],
+    //["B_UGV_01_rcws_F", 12000],
     ["RHS_M2A3_wd", 13000],
-    ["rhsusf_m109_usarmy", 15000],
-    ["UK3CB_CW_US_B_LATE_AH1Z", 18000]
+    //["rhsusf_m109_usarmy", 15000],
+    ["FP_UAF_M109A6", 15000],
+    //["UK3CB_CW_US_B_LATE_AH1Z", 18000]
+    ["FP_UAF_Mi17_Gunship", 18000]
 ];
 
 _Tier5Array = [
-    ["UK3CB_B_Osprey_IDWS_HMG_USMC_WD", 16000],
-    ["rhsusf_M142_usarmy_WD", 18000],
+    //["UK3CB_B_Osprey_IDWS_HMG_USMC_WD", 16000],
+    //["rhsusf_M142_usarmy_WD", 18000],
+    ["FP_UAF_Himars", 18000],
     ["RHS_M2A3_BUSKIII_wd", 18000],
-    ["RHS_A10", 19000],
-    ["RHS_AH64D_wd", 20000],
-    ["rhsusf_m1a2sep1tuskiiwd_usarmy", 20000],
-    ["rhsusf_f22", 22000],
-    ["UK3CB_B_M270_MLRS_HE_WDL", 25000]
+    //["RHS_A10", 19000],
+    //["RHS_AH64D_wd", 20000],
+    ["FP_UAF_Mi35", 20000],
+    //["rhsusf_m1a2sep1tuskiiwd_usarmy", 20000],
+    ["FP_UAF_Abrams", 20000],
+    //["rhsusf_f22", 22000],
+    ["FP_UAF_Mig29_CAS", 22000],
+    //["UK3CB_B_M270_MLRS_HE_WDL", 25000]
+    ["FP_UAF_Truck_MRL", 25000]
 ];
 
 _FortsArray = [ // Fortifications
@@ -900,9 +917,9 @@ btc_rep_malus_veh_killed = 0; // DISABLE
 btc_rep_malus_civ_hd = 0 ; // DISABLE
 btc_rep_malus_animal_hd = 0 ; // DISABLE
 btc_rep_malus_civ_killed = - 50 ; // HIGH
-btc_rep_malus_animal_killed = - 10; // MID
+btc_rep_malus_animal_killed = - 5; // MID
 btc_rep_malus_civ_suppressed = 0 ; // DISABLED
-btc_rep_malus_player_respawn = - 3; // LOW
+btc_rep_malus_player_respawn = - 5; // LOW
 btc_rep_malus_building_damaged = - 10; // LOW
 btc_rep_malus_building_destroyed = - 50; // HIGH
 btc_rep_malus_foodRemove = - btc_rep_bonus_foodGive; // WAI

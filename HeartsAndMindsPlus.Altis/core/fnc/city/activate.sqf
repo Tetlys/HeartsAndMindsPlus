@@ -125,16 +125,16 @@ if (_data_units isNotEqualTo []) then {
     private _numberOfGroup = (switch _type do {
     case "Hill" : {10};
     case "VegetationFir" : {10};
-    case "BorderCrossing" : {16};
-    case "NameLocal" : {18};
-    case "StrongpointArea" : {20};
-    case "NameVillage" : {18};
-    case "NameCity" : {22};
-    case "NameCityCapital" : {25};
-    case "Airport" : {22};
+    case "BorderCrossing" : {14};
+    case "NameLocal" : {16};
+    case "StrongpointArea" : {18};
+    case "NameVillage" : {16};
+    case "NameCity" : {20};
+    case "NameCityCapital" : {22};
+    case "Airport" : {20};
     case "NameMarine" : {5};
     case "VegetationVineyard" : {10};
-    case "Strategic" : {16};
+    case "Strategic" : {14};
     default {10};
 });
 
@@ -250,8 +250,8 @@ if (_has_en) then {
             case "NameLocal" : {8};
             case "StrongpointArea" : {0};
             case "NameVillage" : {10};
-            case "NameCity" : {15};
-            case "NameCityCapital" : {18};
+            case "NameCity" : {14};
+            case "NameCityCapital" : {14};
             case "Airport" : {8};
             case "VegetationVineyard" : {0};
             case "Strategic" : {0};
@@ -333,7 +333,7 @@ if (_has_ho && {!(_city getVariable ["ho_units_spawned", false])}) then {
     [_city, 120, round (2 * _tet_enemy_multiplier), "SENTRY"] call btc_mil_fnc_create_group;
     [_city, 120, round (2 * _tet_enemy_multiplier), "SENTRY"] call btc_mil_fnc_create_group;
     private _random = random (1 * _tet_enemy_multiplier);
-    private _pos = getPos _city;
+    private _pos = getPos _city; 
     switch (true) do {
         case (_random <= 0.3) : {};
         case (_random > 0.3 && _random <= 0.75) : {
