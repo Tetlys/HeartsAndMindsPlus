@@ -30,6 +30,17 @@ true,
 true
 ] call CBA_fnc_addClassEventHandler;
 
+["bushmaster_ukr_medical", "init",
+{
+_this remoteExecCall ["btc_veh_fnc_addRespawn", 2];
+},
+true,
+[],
+true
+] call CBA_fnc_addClassEventHandler;
+
+
+
 
 ["acex_fortify_objectPlaced", {
     params ["_player", "_side", "_objectPlaced"];

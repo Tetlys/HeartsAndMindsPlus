@@ -104,6 +104,9 @@ btc_intro_done = [] spawn btc_respawn_fnc_intro;
         ["07f27b642dc965a159997583bba5b8d65dd92f8f","Better Inventory"],
         ["7254b966e432a9ac91b373200d94efc54f951f8f","A3 Additional Measurements"],
         ["3e5fdda876e51fb920d5281e9d299a8de0d1064f","@A3 Thermal Improvement"],
+        ["ed2e08992c5e043d074576e7a29f2245cde5d61c","Kimi's HMDs"],
+        ["1c548655c77dece68f85d5efd899633bdf4725c6","@HMDs - RHS"],
+        ["ceb3b5b8499e59e2562c3f3fd5a56ffc0b1fd89f","@HMDs - CUP"],
         ["879086d09e4c28ff876f80081784e41f382ab621","@ã€ŒRSSã€ Immersive Hud"]
     ];
 
