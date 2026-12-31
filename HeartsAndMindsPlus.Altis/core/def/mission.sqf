@@ -548,7 +548,7 @@ _Tier4Array = [
     ["RHS_MELB_AH6M", 10000],
     //["B_UGV_01_rcws_F", 12000],
     ["RHS_M2A3_wd", 13000],
-    ["rhsusf_m109_usarmy", 15000],
+    ["rhsusf_m109_usarmy", 15000]
 ];
 
 _Tier5Array = [
