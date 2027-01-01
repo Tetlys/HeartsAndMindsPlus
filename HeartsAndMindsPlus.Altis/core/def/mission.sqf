@@ -653,7 +653,8 @@ _VehLogisticsArray = [ // Vehicle Logistics
     ["ACE_Wheel",1], 
     ["FlexibleTank_01_sand_F",10],
     ["ACE_fastropingSupplyCrate",25],
-    ["Box_NATO_AmmoVeh_F",50]
+    ["Box_NATO_AmmoVeh_F",50],
+    ["Land_SatelliteAntenna_01_F",350]
 ];
 
 
