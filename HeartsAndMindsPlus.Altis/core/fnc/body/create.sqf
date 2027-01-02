@@ -38,26 +38,7 @@ _bodies  = _serializedBodies apply {
         "kat_pulseoximeter"
     ];
 
-    private _restoredLoadout = +_loadout;
-
-    {
-        private _containerIndex = _x;
-        private _container = +(_restoredLoadout select _containerIndex);
-
-        if (count _container > 1) then {
-            _container set [1, (_container select 1) select {
-                private _classname = _x select 0;
-
-                !(_classname isEqualType "" && {
-                    (toLower _classname) in _blacklistedItems
-                })
-            }];
-
-            _restoredLoadout set [_containerIndex, _container];
-        };
-    } forEach [3, 4, 5];
-
-    _body setUnitLoadout _restoredLoadout;
+    _body setUnitLoadout _loadout;
 
     [_body, _dogtag] call btc_body_fnc_dogtagSet;
 

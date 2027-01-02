@@ -245,7 +245,12 @@ if (btc_p_respawn_ticketsAtStart >= 0) then {
     btc_respawn_tickets = +(profileNamespace getVariable [format ["btc_hm_%1_respawnTickets", _name], btc_respawn_tickets]);
 
     private _deadBodyPlayers = +(profileNamespace getVariable [format ["btc_hm_%1_deadBodyPlayers", _name], []]);
-    btc_body_deadPlayers  = [_deadBodyPlayers] call btc_body_fnc_create;
+    [{
+        time > 5
+    }, {
+        diag_log "[EDEN DB] Restoring dead player bodies";
+        btc_body_deadPlayers append (_this call btc_body_fnc_create);
+    }, [_deadBodyPlayers]] call CBA_fnc_waitUntilAndExecute;
 };
 
 //Player slots
